@@ -1,59 +1,78 @@
 #!/usr/bin/env bash
-# Remind that a hand-patched Plasma shell package is still sitting in $HOME.
+# Watch the hand-patched Plasma shell package sitting in $HOME.
 #
 # Plasma 6.8 regressed the widget explorer sidebar. 9eff3057 dropped the x/y
 # bindings from the sidePanel dialog on the assumption that layershell places
 # dock windows; it doesn't, so the sidebar landed clipped against the left edge
-# of whichever output it opened on (BUG:528201). Upstream's fix is
-# plasma-desktop MR !4172, still unmerged and in no release, so 6.8.2's shell
-# package is patched in ~/.local/share/plasma/shells/org.kde.plasma.desktop.
+# of whichever output it opened on (BUG:528201). Upstream's fix is MR !4172,
+# which missed 6.8.3 by three hours and is queued for 6.8.4, so a patched copy
+# of the shell package lives in ~/.local/share/plasma/shells/.
 #
-# That override shadows plasma-desktop's real shell package. It has to come out
-# when upstream ships the fix, and it absolutely has to come out when
-# plasma-desktop moves off 6.8.2 -- an old shell package loaded by a newer
-# plasmashell is how you end up with no desktop at all. This runs at the end of
-# `nixupd` so the reminder arrives with the update that makes it matter.
+# That copy shadows the real package. Two things make it dangerous: it goes
+# stale the moment plasma-desktop moves again (an old QML tree under a newer
+# plasmashell is how you end up with no desktop), and it becomes pointless the
+# moment the fix ships. This runs at the end of `nixupd` and asks the built
+# package which of those it is -- a version compare cannot tell you, because a
+# bump can land without the fix in it.
 set -uo pipefail
 
 override="$HOME/.local/share/plasma/shells/org.kde.plasma.desktop"
-patched_against=6.8.2
-
 [ -d "$override" ] || exit 0
 
 flake="$(cd "$(dirname "$0")/.." && pwd)"
-current=$(env -u LD_LIBRARY_PATH nix eval --raw \
-  "$flake#nixosConfigurations.$(hostname).pkgs.kdePackages.plasma-desktop.version" 2>/dev/null)
+host="$(hostname)"
 
-if [ "$current" = "$patched_against" ]; then
-  printf '\n>> Plasma sidebar override: still needed. plasma-desktop is %s and its\n' "$current"
-  printf '   widget explorer stays broken until MR !4172 ships (BUG:528201).\n\n'
+attr="nixosConfigurations.$host.pkgs.kdePackages.plasma-desktop"
+pkg="$(env -u LD_LIBRARY_PATH nix eval --raw "$flake#$attr.outPath" 2>/dev/null)"
+shell="$pkg/share/plasma/shells/org.kde.plasma.desktop"
+
+if [ -z "$pkg" ] || [ ! -d "$shell" ]; then
+  printf '\n>> Plasma sidebar override is installed, but the shell package could not\n   be resolved. Worth a look.\n\n'
   exit 0
 fi
 
-if [ -z "$current" ]; then
-  printf '\n>> Plasma sidebar override is still installed, but the plasma-desktop\n'
-  printf '   version could not be read. Worth a look.\n\n'
-  exit 0
-fi
+version="$(env -u LD_LIBRARY_PATH nix eval --raw "$flake#$attr.version" 2>/dev/null)"
 
-cat <<EOF
+if grep -q 'let result = desktop.x' "$shell/contents/views/Desktop.qml"; then
+  cat <<EOF
 
->> Plasma sidebar override needs attention.
+>> Plasma sidebar override can go.
 
-   $override
-   is still shadowing plasma-desktop's shell package, patched against
-   $patched_against. plasma-desktop is now $current.
+   plasma-desktop $version carries the position bindings (MR !4172), so the
+   override is now only shadowing the real package:
 
-   Check whether the fix landed in it:
-     qml=\$(env -u LD_LIBRARY_PATH nix build --no-link --print-out-paths \\
-       $flake#nixosConfigurations.$(hostname).pkgs.kdePackages.plasma-desktop)\\
-/share/plasma/shells/org.kde.plasma.desktop/contents/views/Desktop.qml
-     grep -n 'let result = desktop.x' "\$qml"
-
-   A match means MR !4172 is in. Either way the override must go before the
-   switch -- a $patched_against shell package under a newer plasmashell can leave
-   you without a desktop:
      rm -rf $override
      systemctl --user restart plasma-plasmashell
 
+   Then drop the status/active tag on 50-Flake/Plasma-Sidebar-Override.
+
 EOF
+  exit 0
+fi
+
+# The fix is not in this release, so the override is still wanted -- but only as
+# a copy of *this* shell package. Any other difference is 6.8.2 QML (or older)
+# running under a newer plasmashell.
+stale="$(diff -rq "$shell" "$override" 2>/dev/null | grep -v 'contents/views/Desktop.qml')"
+
+if [ -n "$stale" ]; then
+  cat <<EOF
+
+>> Plasma sidebar override is stale.
+
+   plasma-desktop is $version and the fix is not in it, but the override is not
+   a copy of that package either:
+
+$(printf '     %s\n' "$stale")
+
+   Recut it from this store path instead of patching the old copy further:
+     $shell
+   Copy it into $override,
+   then restore the position bindings in contents/views/Desktop.qml -- the
+   recipe is in 50-Flake/Plasma-Sidebar-Override.md.
+
+EOF
+  exit 0
+fi
+
+printf '\n>> Plasma sidebar override: still needed. plasma-desktop is %s and the\n   widget explorer stays broken until 6.8.4 ships (BUG:528201).\n\n' "$version"
