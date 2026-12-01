@@ -6,6 +6,7 @@
   rosemaryPkg,
   butterPkg,
   ginrosePkg,
+  shellconfPkgs,
 }:
 final: prev:
 let
@@ -126,4 +127,10 @@ in
   # (pass `rosemary = pkgs.rosemary` to its package function) at the cost of
   # those fixes. Mic input and Ctrl-as-Command are upstream and survive either.
   ginrose = ginrosePkg;
+
+  # ------------------------------------------------------------ shellconf shell
+  # The Hyprland session's shell (flake input shellconf -> ~/Projects/ShellConf):
+  # a wrapper around quickshell that reads the live QML tree, so an edit plus a
+  # shell restart shows up with nothing to rebuild.
+  shellconf = shellconfPkgs.default;
 }

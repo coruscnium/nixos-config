@@ -52,6 +52,13 @@ let
         fi
       fi
 
+      # The shell config (~/Projects/ShellConf) is a path input, so its nar hash
+      # is pinned in flake.lock -- a plain switch would keep running the last
+      # locked plugin. Local-only, no network, and it only ever touches this one
+      # input. QML edits do not need it (the launcher reads the live tree), but
+      # plugin/build edits do.
+      nix flake update shellconf
+
       exec nh os switch "$repo" "$@"
     '';
   };

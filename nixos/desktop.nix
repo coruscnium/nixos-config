@@ -14,6 +14,16 @@
   services.desktopManager.plasma6.enable = true;
   services.xserver.enable = true;
 
+  # Hyprland as a second session. The session entry is for a real login later;
+  # for now the binary is enough -- run from a Plasma terminal, it nests in a
+  # window so the live session (YouTube, calls) carries on untouched.
+  # defaultSession stays "plasma". UWSM is off deliberately: it switches dbus
+  # to dbus-broker system-wide, and nested runs do not use the session entry.
+  programs.hyprland = {
+    enable = true;
+    withUWSM = false;
+  };
+
   # discover (Plasma's GUI package store) rides in on the plasma6 module whenever
   # flatpak is enabled. Packages here are declarative, so drop it.
   environment.plasma6.excludePackages = [ pkgs.kdePackages.discover ];

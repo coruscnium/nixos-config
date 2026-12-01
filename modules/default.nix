@@ -7,6 +7,7 @@
 {
   imports = [
     ./desktop.nix
+    ./hyprland.nix
     ./mimeapps.nix
     ./browsing.nix
     ./messaging.nix

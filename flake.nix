@@ -102,6 +102,16 @@
       url = "github:coruscnium/CoruFrame/nightly";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # The Hyprland shell: our from-scratch Quickshell tree at ~/Projects/ShellConf
+    # (beside HyprConf), built by its own flake. A path input, not github:,
+    # because the point is to edit that tree -- the flake only wraps quickshell,
+    # and the QML runs live from disk. The dirty-tree copy lands in the store on
+    # each evaluation; it is ignored at runtime.
+    shellconf = {
+      url = "path:/home/coru/Projects/ShellConf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -117,6 +127,7 @@
       coruframe,
       ginrose,
       bootvine,
+      shellconf,
       ...
     }:
     let
@@ -134,6 +145,10 @@
       # flavor = "ginrose-studio" if Coru ever wants it.
       ginrosePkg = ginrose.packages.${system}.ginrose;
 
+      # ShellConf's package: a wrapper that points quickshell at the live tree.
+      # See shellconf/flake.nix.
+      shellconfPkgs = shellconf.packages.${system};
+
       # `pkgs` is passed explicitly to homeManagerConfiguration, so home-manager
       # ignores its own nixpkgs.config -- package config (unfree, overlays) MUST
       # live here.
@@ -145,6 +160,7 @@
               rosemaryPkg
               butterPkg
               ginrosePkg
+              shellconfPkgs
               ;
           })
           windscribe.overlays.default
@@ -189,6 +205,7 @@
                     rosemaryPkg
                     butterPkg
                     ginrosePkg
+                    shellconfPkgs
                     ;
                 })
                 windscribe.overlays.default
