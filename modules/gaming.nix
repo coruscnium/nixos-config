@@ -23,7 +23,10 @@
 
     protonup-qt
     protonplus
-    proton-cachyos_x86_64_v3 # CachyOS Proton (SLR), x86-64-v3
+    # CachyOS Proton (SLR), x86-64-v3, is NOT installable: upstream now ships it
+    # through mkProtonBinDerivation, whose `out` is a one-line text file telling
+    # you to use programs.steam.extraCompatPackages. The tool lives in its
+    # `steamcompattool` output and is registered by nixos/gaming.nix.
     protontricks
 
     # goverlay is dropped: it pulls in lazarus-qt6, which fails to build on this
@@ -41,8 +44,11 @@
   # environment.d, not home.sessionVariables: the latter only reaches login shells,
   # while the Protontricks GUI launches from Plasma. Steam re-assigns this var
   # identically in its own profile, so Steam itself is unaffected.
+  # The path must be the `steamcompattool` output, not `out` -- `out` is the
+  # "do not install me" stub. nixpkgs' steam module does the same via
+  # lib.makeSearchPathOutput.
   xdg.configFile."environment.d/60-steam-compat-tools.conf".text = ''
-    STEAM_EXTRA_COMPAT_TOOLS_PATHS=${pkgs.proton-cachyos_x86_64_v3}/
+    STEAM_EXTRA_COMPAT_TOOLS_PATHS=${pkgs.proton-cachyos-bin_x86_64_v3.steamcompattool}/
   '';
 
   # User-facing mangohud + its config. Steam gets its own copy inside the sandbox

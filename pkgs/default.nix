@@ -82,6 +82,17 @@ in
   # programs.steam.extraPackages.
   mangohud = prev.mangohud.override { glfw = glfw33; };
 
+  # ------------------------------------------------------------------- r2modman
+  # nixpkgs' r2modman takes the unpinned `electron`, which is 45 here, and
+  # Electron 45 dropped the Buffer shim that sandboxed renderers used to get.
+  # The renderer does Buffer.from() on every mod download and on the
+  # Thunderstore cover-image cache, so on 45 each install/update dies with
+  # "Buffer is not defined" and the profile never moves. 44 is the newest major
+  # that still ships the shim. Upstream builds against 38.8.6, but nixpkgs marks
+  # 39-42 EOL and insecure, so this is as close as we can pin without
+  # permittedInsecurePackages.
+  r2modman = prev.r2modman.override { electron = prev.electron_44; };
+
   # --------------------------------------------------------------------- pince
   # pince needs no override on this nixpkgs. The makeWrapperArgs re-split that
   # fixed "makeCWrapper: Unknown argument --chdir ..." only applies from the

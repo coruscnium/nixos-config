@@ -9,7 +9,10 @@
     enable = true;
 
     # CachyOS Proton (SLR, x86-64-v3 for znver4) as a Steam compat tool (chaotic-nyx).
-    extraCompatPackages = [ pkgs.proton-cachyos_x86_64_v3 ];
+    # The module reads the `steamcompattool` output itself; the package's `out` is a
+    # stub that refuses to be installed (mkProtonBinDerivation), which is why it must
+    # not go in home.packages.
+    extraCompatPackages = [ pkgs.proton-cachyos-bin_x86_64_v3 ];
 
     # mangohud and gamemoderun must sit INSIDE Steam's FHS sandbox, which cannot
     # see the host profile -- a launch option that names them dies with "command

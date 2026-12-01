@@ -27,6 +27,10 @@
       "networkmanager"
       "docker"
       "games"
+      # gamemode's helpers (cpugovctl, procsysctl) run through pkexec; its
+      # polkit rule only auto-approves members of this group, so without it
+      # every gamemoderun launch pops a password prompt.
+      "gamemode"
       "i2c"
       "uucp"
       "storage"
