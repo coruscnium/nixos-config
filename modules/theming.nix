@@ -35,14 +35,18 @@ in
     # gtk.css imports these by relative name, so each tree needs its own copy
     # beside it -- the duplication is load-bearing, not accidental.
     ".config/gtk-3.0/settings.ini".source = "${themes}/gtk-3.0/settings.ini";
-    ".config/gtk-3.0/gtk.css".source = "${themes}/gtk-3.0/gtk.css";
+    ".config/gtk-3.0/gtk.css" = {
+      source = "${themes}/gtk-3.0/gtk.css";
+      force = true;
+    };
     ".config/gtk-3.0/carl.css".source = "${themes}/gtk-3.0/carl.css";
-    ".config/gtk-3.0/colors.css".source = "${themes}/gtk-3.0/colors.css";
     ".config/gtk-3.0/thunar.css".source = "${themes}/gtk-3.0/thunar.css";
     ".config/gtk-4.0/settings.ini".source = "${themes}/gtk-4.0/settings.ini";
-    ".config/gtk-4.0/gtk.css".source = "${themes}/gtk-4.0/gtk.css";
+    ".config/gtk-4.0/gtk.css" = {
+      source = "${themes}/gtk-4.0/gtk.css";
+      force = true;
+    };
     ".config/gtk-4.0/carl.css".source = "${themes}/gtk-4.0/carl.css";
-    ".config/gtk-4.0/colors.css".source = "${themes}/gtk-4.0/colors.css";
     ".config/gtk-4.0/thunar.css".source = "${themes}/gtk-4.0/thunar.css";
 
     # Steam's client UI (Chromium under pressure-vessel) reads cursor FILES from
