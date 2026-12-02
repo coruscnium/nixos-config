@@ -149,6 +149,13 @@
       # See shellconf/flake.nix.
       shellconfPkgs = shellconf.packages.${system};
 
+      # Nyx's proton-cachyos-bin_x86_64_v3 forwards through the deprecated
+      # `proton-cachyos` alias, which warns on every evaluation. Shadow the
+      # alias with the renamed attribute so the forward stays silent.
+      chaoticProtonAlias = _final: prev: {
+        proton-cachyos = prev.proton-cachyos-bin_edge;
+      };
+
       # `pkgs` is passed explicitly to homeManagerConfiguration, so home-manager
       # ignores its own nixpkgs.config -- package config (unfree, overlays) MUST
       # live here.
@@ -165,6 +172,7 @@
           })
           windscribe.overlays.default
           chaotic.overlays.default
+          chaoticProtonAlias
         ];
         config = {
           allowUnfree = true;
@@ -210,6 +218,7 @@
                 })
                 windscribe.overlays.default
                 chaotic.overlays.default
+                chaoticProtonAlias
               ];
               nixpkgs.config.allowUnfree = true;
 

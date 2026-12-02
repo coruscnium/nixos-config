@@ -34,7 +34,10 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+
+    # No JACK emulation: nothing here is a JACK client, and the option works by
+    # putting its libs on every process's LD_LIBRARY_PATH (deprecated for that
+    # reason). A JACK app, if one ever arrives, launches through `pw-jack`.
 
     # LE Audio roles, stated explicitly even though PipeWire 1.6.9's compiled
     # default (bluez5-dbus.c parse_roles) already enables the BAP set -- this

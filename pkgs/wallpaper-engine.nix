@@ -10,7 +10,7 @@
 # not decode -- or a tile decoded at width 0 before layout -- recurses until
 # the stack overflows. Opening the wallpaper page then kills plasmashell.
 # Everything upstream after f8934f8 is test/CI tooling, so no reason to follow.
-final: prev:
+_: prev:
 let
   inherit (prev) lib;
 in

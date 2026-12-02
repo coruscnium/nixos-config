@@ -13,7 +13,7 @@ let
   lib = prev.lib;
 
   # nixpkgs' glfw is 3.4; pin 3.3.10 for mangohud (see the override below).
-  glfw33 = prev.glfw.overrideAttrs (o: {
+  glfw33 = prev.glfw.overrideAttrs (_: {
     version = "3.3.10";
     src = prev.fetchFromGitHub {
       owner = "glfw";

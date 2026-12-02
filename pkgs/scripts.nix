@@ -4,7 +4,7 @@
 # Each wrapper gets a store-path shebang and a PATH of exactly its runtime deps.
 # writeShellScriptBin (not writeShellApplication) so shellcheck does not run on
 # the current script bodies.
-final: prev:
+_: prev:
 let
   lib = prev.lib;
 
