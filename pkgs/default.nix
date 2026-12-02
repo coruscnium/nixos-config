@@ -82,6 +82,29 @@ in
   # programs.steam.extraPackages.
   mangohud = prev.mangohud.override { glfw = glfw33; };
 
+  # --------------------------------------------------------------- easyeffects
+  # Startup SEGV while Qt 6.12 incubates the restored plugin page; see the
+  # package file. Overriding rather than patching the call site keeps the fix in
+  # one place and survives nixpkgs bumps of the package.
+  # `callPackage` resolves args against the final set, so the base package has to
+  # be passed explicitly or this recurses into itself.
+  easyeffects = prev.callPackage ./easyeffects.nix { easyeffects = prev.easyeffects; };
+
+  # ------------------------------------------------------------- input-remapper
+  # The GUI will not open when it can't pkexec its reader service. That service
+  # only reads event devices, and this user is in `input`; see the package file.
+  input-remapper = prev.callPackage ./input-remapper.nix {
+    input-remapper = prev.input-remapper;
+  };
+
+  # ------------------------------------------------- xdg-desktop-portal-hyprland
+  # Window share freezes when the shared window is resized (xdph#451). Fixed on
+  # upstream main, unreleased; see the package file. programs.hyprland's
+  # portalPackage defaults to this attribute, so the session picks it up.
+  xdg-desktop-portal-hyprland = prev.callPackage ./xdg-desktop-portal-hyprland.nix {
+    xdg-desktop-portal-hyprland = prev.xdg-desktop-portal-hyprland;
+  };
+
   # ------------------------------------------------------------------- r2modman
   # nixpkgs' r2modman takes the unpinned `electron`, which is 45 here, and
   # Electron 45 dropped the Buffer shim that sandboxed renderers used to get.
