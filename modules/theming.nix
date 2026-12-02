@@ -5,10 +5,15 @@
   ...
 }:
 
-# The Carl suite plus our GTK port. Carl comes from pling/KDE Store, which serves
-# a bot challenge, so it is vendored under ../themes rather than fetched. KDE
-# rewrites kdeglobals/kwinrc/plasmarc, so those go through plasma-manager
-# (kwriteconfig); GTK only reads its css, so those are plain symlinks.
+# The Carl KDE suite. Carl comes from pling/KDE Store, which serves a bot
+# challenge, so it is vendored under ../themes rather than fetched. KDE rewrites
+# kdeglobals/kwinrc/plasmarc, so those go through plasma-manager (kwriteconfig).
+#
+# GTK is deliberately absent: ~/.config/gtk-{3,4}.0 and ~/.local/share/themes/Carl
+# are local files now, hand-edited and recoloured by ShellConf's matugen on every
+# wallpaper change. Home Manager owned them until 2026-12-01 and fought both --
+# activation clobbered the generated colors.css and left .hm-backup litter. Do
+# not re-add them.
 let
   themes = ../themes;
 in
@@ -29,25 +34,6 @@ in
       [General]
       theme=Carl
     '';
-
-    ".local/share/themes/Carl".source = "${themes}/gtk-Carl";
-
-    # gtk.css imports these by relative name, so each tree needs its own copy
-    # beside it -- the duplication is load-bearing, not accidental.
-    ".config/gtk-3.0/settings.ini".source = "${themes}/gtk-3.0/settings.ini";
-    ".config/gtk-3.0/gtk.css" = {
-      source = "${themes}/gtk-3.0/gtk.css";
-      force = true;
-    };
-    ".config/gtk-3.0/carl.css".source = "${themes}/gtk-3.0/carl.css";
-    ".config/gtk-3.0/thunar.css".source = "${themes}/gtk-3.0/thunar.css";
-    ".config/gtk-4.0/settings.ini".source = "${themes}/gtk-4.0/settings.ini";
-    ".config/gtk-4.0/gtk.css" = {
-      source = "${themes}/gtk-4.0/gtk.css";
-      force = true;
-    };
-    ".config/gtk-4.0/carl.css".source = "${themes}/gtk-4.0/carl.css";
-    ".config/gtk-4.0/thunar.css".source = "${themes}/gtk-4.0/thunar.css";
 
     # Steam's client UI (Chromium under pressure-vessel) reads cursor FILES from
     # XCURSOR_PATH and cannot see /run/current-system or /etc/profiles, so Bibata
