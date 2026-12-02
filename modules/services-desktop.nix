@@ -26,7 +26,18 @@
       Unit.Description = "Apply the input-remapper presets for the desk peripherals";
       Service = {
         Type = "oneshot";
-        ExecStart = "${pkgs.input-remapper}/bin/input-remapper-control --command autoload";
+        # A switch that changes input-remapper restarts the system daemon (its
+        # store path moved) in the same second Home Manager starts this unit.
+        # autoload then raced the daemon, exited 5 "Daemon missing", and left the
+        # mouse unmapped until re-login -- seen on the 2026-12-02 switch. Poll
+        # the D-Bus name first, bounded so a dead daemon still fails the unit.
+        ExecStart = pkgs.writeShellScript "input-remapper-autoload" ''
+          for _ in $(${pkgs.coreutils}/bin/seq 1 60); do
+            ${pkgs.input-remapper}/bin/input-remapper-control --command hello >/dev/null 2>&1 && break
+            ${pkgs.coreutils}/bin/sleep 0.5
+          done
+          exec ${pkgs.input-remapper}/bin/input-remapper-control --command autoload
+        '';
       };
       Install.WantedBy = [ "graphical-session.target" ];
     };
