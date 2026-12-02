@@ -40,5 +40,18 @@
     fuzzel
     satty
     matugen
+
+    # Steam Input drives the pointer through XTEST, and the portal route Steam
+    # uses instead (RemoteDesktop) exists only on GNOME/KDE -- under Hyprland
+    # the controller moves an invisible cursor and games get nothing. extest
+    # reimplements XTEST over uinput. The shadow only applies while Hyprland
+    # runs: under Plasma this execs the system binary untouched, so the store
+    # Steam keeps its own, working pointer path.
+    (writeShellScriptBin "steam" ''
+      if [ -n "''${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+        export LD_PRELOAD="${extest}/lib/libextest.so''${LD_PRELOAD:+:$LD_PRELOAD}"
+      fi
+      exec /run/current-system/sw/bin/steam "$@"
+    '')
   ];
 }
