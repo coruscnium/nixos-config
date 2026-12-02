@@ -64,37 +64,71 @@ let
     "application/vnd.apple.mpegurl"
     "video/vnd.mpegurl"
   ];
+
+  # Gwenview's own declared raster types, minus inode/directory (Gwenview claims
+  # folders too, but Dolphin is the folder handler) and minus the layered editing
+  # formats -- psd, openraster, krita -- that Photocraft exists to edit. Without
+  # this list no image default was declared, so Photocraft's self-integrating
+  # AppImage (~/Downloads) claimed every image type into the desktop cache
+  # on 2026-11-27 and became the fallback default.
+  imageMimeTypes = [
+    "image/avif"
+    "image/bmp"
+    "image/gif"
+    "image/heif"
+    "image/jpeg"
+    "image/jxl"
+    "image/png"
+    "image/svg+xml"
+    "image/svg+xml-compressed"
+    "image/tiff"
+    "image/webp"
+    "image/x-eps"
+    "image/x-icns"
+    "image/x-ico"
+    "image/x-portable-bitmap"
+    "image/x-portable-graymap"
+    "image/x-portable-pixmap"
+    "image/x-tga"
+    "image/x-webp"
+    "image/x-xbitmap"
+    "image/x-xcf"
+    "image/x-xpixmap"
+  ];
 in
 {
   xdg.mimeApps.enable = true;
 
-  xdg.mimeApps.defaultApplications = lib.genAttrs videoMimeTypes (_: "umpv.desktop") // {
-    "x-scheme-handler/mailto" = "tutanota-desktop.desktop";
-    "x-scheme-handler/tuta" = "tutanota-desktop.desktop";
+  xdg.mimeApps.defaultApplications =
+    lib.genAttrs videoMimeTypes (_: "umpv.desktop")
+    // lib.genAttrs imageMimeTypes (_: "org.kde.gwenview.desktop")
+    // {
+      "x-scheme-handler/mailto" = "tutanota-desktop.desktop";
+      "x-scheme-handler/tuta" = "tutanota-desktop.desktop";
 
-    "x-scheme-handler/http" = "floorp.desktop";
-    "x-scheme-handler/https" = "floorp.desktop";
-    "x-scheme-handler/chrome" = "floorp.desktop";
-    "text/html" = "floorp.desktop";
-    "application/xhtml+xml" = "floorp.desktop";
-    "application/x-extension-htm" = "floorp.desktop";
-    "application/x-extension-html" = "floorp.desktop";
-    "application/x-extension-shtml" = "floorp.desktop";
-    "application/x-extension-xhtml" = "floorp.desktop";
-    "application/x-extension-xht" = "floorp.desktop";
+      "x-scheme-handler/http" = "floorp.desktop";
+      "x-scheme-handler/https" = "floorp.desktop";
+      "x-scheme-handler/chrome" = "floorp.desktop";
+      "text/html" = "floorp.desktop";
+      "application/xhtml+xml" = "floorp.desktop";
+      "application/x-extension-htm" = "floorp.desktop";
+      "application/x-extension-html" = "floorp.desktop";
+      "application/x-extension-shtml" = "floorp.desktop";
+      "application/x-extension-xhtml" = "floorp.desktop";
+      "application/x-extension-xht" = "floorp.desktop";
 
-    "x-scheme-handler/cherrystudio" = "CherryStudio.desktop";
-    "x-scheme-handler/ror2mm" = "r2modman.desktop";
+      "x-scheme-handler/cherrystudio" = "CherryStudio.desktop";
+      "x-scheme-handler/ror2mm" = "r2modman.desktop";
 
-    # Roblox player deep links. Was Sober, then nutmeg; ginrose took it on
-    # 2026-11-07 -- the *macOS* client through its patched Rosemary. Coru still
-    # runs Sober too and keeps it reachable in KDE's "Open with" without an entry
-    # here: Sober's own .desktop declares both schemes. Unlike nutmeg's, this id
-    # ships inside the ginrose package, so it cannot dangle. roblox-studio*/
-    # place/model stay on Vinegar.
-    "x-scheme-handler/roblox" = "me.daeese.apps.ginrose.player.desktop";
-    "x-scheme-handler/roblox-player" = "me.daeese.apps.ginrose.player.desktop";
-  };
+      # Roblox player deep links. Was Sober, then nutmeg; ginrose took it on
+      # 2026-11-07 -- the *macOS* client through its patched Rosemary. Coru still
+      # runs Sober too and keeps it reachable in KDE's "Open with" without an entry
+      # here: Sober's own .desktop declares both schemes. Unlike nutmeg's, this id
+      # ships inside the ginrose package, so it cannot dangle. roblox-studio*/
+      # place/model stay on Vinegar.
+      "x-scheme-handler/roblox" = "me.daeese.apps.ginrose.player.desktop";
+      "x-scheme-handler/roblox-player" = "me.daeese.apps.ginrose.player.desktop";
+    };
 
   # Kept so "open with" ordering matches what KDE had written by hand.
   xdg.mimeApps.associations.added = {
