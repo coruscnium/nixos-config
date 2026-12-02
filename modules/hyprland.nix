@@ -20,6 +20,12 @@
   # of ~/Projects/ShellConf/config.qml, not a JSON override tree. HDMI-A-1 is
   # absent there, so the shell skips the TV entirely.
 
+  # `ruru` relaunches the shell without tying up the terminal: -d detaches
+  # quickshell from it (the same flag autostart.lua uses), and -n makes an
+  # existing instance win instead of stacking a second bar on top. It is a
+  # no-op while the shell is already up.
+  programs.zsh.shellAliases.ruru = "shellconf -d -n";
+
   # Already installed elsewhere, deliberately not repeated here: dolphin
   # (desktop.nix), floorp-bin (browsing.nix), wl-clipboard (hardware.nix),
   # pipewire-control-center (audio.nix), qtstyleplugin-kvantum (theming.nix),
