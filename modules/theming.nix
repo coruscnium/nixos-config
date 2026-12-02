@@ -89,7 +89,7 @@ in
       # encoded: family,pointsize,-1,weight,... (weight 400 = normal)
       "kdeglobals"."General" = {
         font = "Noto Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0";
-        fixed = "Hack,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0";
+        fixed = "OpenMono Nerd,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0";
         menuFont = "Noto Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0";
         smallestReadableFont = "Noto Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0";
         toolBarFont = "Noto Sans,12,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0";

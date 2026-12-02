@@ -157,6 +157,7 @@
 
   # System-wide fonts so the greeter and anything outside the session renders.
   fonts.packages = with pkgs; [
+    openmono
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-color-emoji
@@ -164,6 +165,10 @@
     nerd-fonts.fira-code
     nerd-fonts.meslo-lg
   ];
+
+  # OpenMono Nerd is under test as the monospace default (2026-12-02). Keep the
+  # KDE fixed font and kitty's font_family in step with this.
+  fonts.fontconfig.defaultFonts.monospace = [ "OpenMono Nerd" ];
 
   # ---- Make the greeter match the desktop -----------------------------------
   # PLM's "Apply Plasma Settings" copies these files into the greeter's home at

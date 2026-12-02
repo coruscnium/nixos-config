@@ -34,6 +34,7 @@ in
   astra = prev.callPackage ./astra.nix { };
   ddmm = prev.callPackage ./ddmm.nix { };
   beautysolar = prev.callPackage ./beautysolar.nix { };
+  openmono = prev.callPackage ./openmono.nix { };
   olsvr = prev.callPackage ./olsvr.nix { };
   # System-wide Carl suite for the Plasma Login Manager greeter, which cannot see
   # coru's home.
