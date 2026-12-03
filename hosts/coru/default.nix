@@ -12,6 +12,7 @@
     ../../nixos
     ./hardware.nix
     ./boot.nix
+    ./eac.nix
     ./peripherals.nix
     ./vr.nix
     ./flatpaks.nix

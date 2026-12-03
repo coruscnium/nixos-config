@@ -44,35 +44,28 @@
   nix.optimise.automatic = true;
 
   # --- loader ---------------------------------------------------------------
-  # Limine owns both ESPs. Keep every switchable setting on lib.mkDefault --
-  # never mkForce; a host that needs a different value (or the installer's own
-  # defaults) must be able to override without fighting this file.
-  boot.loader.limine = {
-    enable = lib.mkDefault true;
-    efiSupport = lib.mkDefault true;
-    efiInstallAsRemovable = lib.mkDefault false;
-    maxGenerations = lib.mkDefault 3;
-  };
-
+  # Secure Boot is always on now, so every entry must be signed. Lanzaboote
+  # builds a UKI per generation (kernel + initrd + cmdline in one PE binary) and
+  # signs it with our key from /var/lib/sbctl. Limine is retired: it cannot
+  # carry a verified, measured chain, and EAC rejects anything it loads.
+  boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = lib.mkDefault true;
   boot.loader.timeout = 5;
-
-  # CoruscOS branding and palette. The wallpaper and the interface resolution are
-  # per-host: the desktop pins an ultrawide mode so its JPEG is a 1:1 blit.
-  boot.loader.limine.style = {
-    interface = {
-      branding = "CoruscOS";
-      brandingColor = "B79BF0";
-      helpColor = "8E7BB8";
-      helpColorBright = "C9A9F5";
-    };
-    graphicalTerminal = {
-      foreground = "D8CBEF";
-      brightForeground = "EDE4FF";
-      background = "800F0325";
-      brightBackground = "532678";
-      palette = "0F0325;C05A7A;7FB58A;B08A5A;7A6FD0;B06FD0;6FB5C0;8E7BB8";
-      brightPalette = "4A3A6B;E5809D;A6D4AE;E0C98A;9E93F0;D2A0F5;9AD4DE;EDE4FF";
+  boot.lanzaboote = {
+    enable = true;
+    pkiBundle = "/var/lib/sbctl";
+    # The ESP is 1 GiB and a UKI is large. Keep three generations, the old
+    # Limine limit, or an install fills the ESP and fails.
+    configurationLimit = 3;
+    # Lanzaboote defaults `default = "nixos-*"`, which matches every NixOS
+    # entry, so systemd-boot never resolves one and never draws its menu --
+    # the machine boots straight in. Pin the newest normal generation and give
+    # the menu real time to show. The `eac` UKIs stay hidden on purpose: only
+    # the shim/GRUB entry is a compliant way in, so `eac-reboot` is the switch.
+    settings = {
+      default = "@latest";
+      timeout = 10;
+      editor = false;
     };
   };
 

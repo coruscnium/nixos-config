@@ -21,6 +21,23 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Secure Boot. Lanzaboote builds a signed UKI per generation with our key
+    # from /var/lib/sbctl; it replaces Limine, which cannot carry a verified,
+    # measured chain. The EAC strict entry is separate (eacnix, below).
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # EAC Linux v2's strict boot target: NixOS userspace on Fedora's signed
+    # kernel, through Fedora's shim and GRUB. Desktop-only -- the module is
+    # added to hosts/coru, not to every host.
+    eacnix = {
+      url = "github:samos667/eacnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.lanzaboote.follows = "lanzaboote";
+    };
+
     chaotic = {
       # CachyOS-on-NixOS bridge. The linux-cachyos kernel was dropped for the
       # stock one (nixos/boot.nix); proton-cachyos is still wanted.
@@ -127,6 +144,8 @@
       coruframe,
       ginrose,
       bootvine,
+      lanzaboote,
+      eacnix,
       shellconf,
       ...
     }:
@@ -193,6 +212,7 @@
       nixosConfigurations =
         let
           common = [
+            lanzaboote.nixosModules.lanzaboote
             windscribe.nixosModules.default
             home-manager.nixosModules.home-manager
             nix-flatpak.nixosModules.nix-flatpak
@@ -266,7 +286,10 @@
           # like `desk` makes every one of them fail with "does not provide
           # attribute".
           coru = mkNixos {
-            extra = [ ./hosts/coru ];
+            extra = [
+              ./hosts/coru
+              eacnix.nixosModules.default
+            ];
             hm = [ ./hosts/coru/hm.nix ];
           };
         };
