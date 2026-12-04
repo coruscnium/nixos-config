@@ -67,14 +67,15 @@
   # Models live under /var/lib/ollama (not the old ~/.ollama).
   services.ollama.enable = true;
 
-  # rustland. It schedules from userspace and cancels itself when a runnable
-  # task goes 5s unscheduled -- that killed a full-core compile on 2026-10-27.
-  # bpfland (same algorithm, in BPF) was tried instead and stuttered
-  # system-wide, so this is deliberately on rustland. scx_loader starts no
-  # scheduler without default_sched, so the choice has to be spelled out.
+  # Interactive/gaming scheduler. This was scx_rustland until the 2026-12-01
+  # nixpkgs bump dropped it from the packaged set; rustland is no longer in
+  # pkgs.scx.{rustscheds,full}. scx_lavd is the scheduler built for
+  # latency-sensitive work now. bpfland stuttered here on 2026-10-27, so do not
+  # swap it for that without measuring. scx_loader starts no scheduler without
+  # default_sched, so the choice has to be spelled out.
   services.scx-loader = {
     enable = true;
-    config.default_sched = "scx_rustland";
+    config.default_sched = "scx_lavd";
   };
 
   # scx_loader authorises its default scheduler through polkit, and the module
