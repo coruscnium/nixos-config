@@ -16,4 +16,11 @@
       label = "NixOS EAC";
     };
   };
+
+  # EAC's own check wants this literal on the kernel cmdline, not just applied
+  # from sysctl.d. systemd-sysctl reads `sysctl.*=` from the cmdline before
+  # services start, and kexec_load_disabled is a one-way latch.
+  specialisation.eac.configuration.boot.kernelParams = [
+    "sysctl.kernel.kexec_load_disabled=1"
+  ];
 }
