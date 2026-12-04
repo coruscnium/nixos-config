@@ -194,6 +194,9 @@
     hwinfo
     lm_sensors
     efibootmgr
+    # Lanzaboote uses pkgs.sbctl internally but does not put it on PATH; the
+    # Secure Boot workflow (verify, re-enroll) needs it as a real command.
+    sbctl
     dosfstools
     exfatprogs
     ntfs3g
