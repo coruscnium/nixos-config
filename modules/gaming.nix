@@ -9,6 +9,13 @@
     prismlauncher
     r2modman
 
+    # Epic's own launcher. Fortnite on Linux is installed and started by it, and
+    # the EAC v2 service comes down with it -- Heroic/Legendary never runs the
+    # Windows launcher, so the service never starts and the game refuses. Added
+    # as a non-Steam game in Steam so the overlay (and the Steam Controller
+    # config) carries into the game.
+    epic-games-launcher
+
     # Roblox via the *macOS* client: ginrose (flake input, pkgs/default.nix)
     # boots it through its own patched Rosemary build, where vinegar/Sober run
     # the Android one. Two independent clients -- installing ginrose does not
