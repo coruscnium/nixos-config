@@ -164,9 +164,6 @@
     noto-fonts
     noto-fonts-cjk-sans
     noto-fonts-color-emoji
-    nerd-fonts.jetbrains-mono
-    nerd-fonts.fira-code
-    nerd-fonts.meslo-lg
   ];
 
   # OpenMono Nerd is under test as the monospace default (2026-12-02). Keep the

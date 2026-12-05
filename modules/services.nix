@@ -1,7 +1,6 @@
 {
   pkgs,
   lib,
-  config,
   ...
 }:
 
@@ -12,9 +11,6 @@
 # pwctl-chain@ (generated at runtime by PipeWire Controller), voxtype, the
 # Hyprland drop-ins, and octoeverywhere.service (needs root -- see
 # hosts/coru/octoeverywhere.nix).
-let
-  hm = config.home.homeDirectory;
-in
 {
   # The unit below pins olsvr's store path, so it runs on every host regardless.
   # Listing it here keeps the binary on PATH for `olsvr run --now` -- the unit and
@@ -22,30 +18,6 @@ in
   home.packages = [ pkgs.olsvr ];
 
   systemd.user.services = {
-    lsyncd = {
-      Unit.Description = "lsyncd mirror";
-      Service = {
-        ExecStart = "${pkgs.lsyncd}/bin/lsyncd -nodaemon %h/.config/lsyncd/lsyncd.conf.lua";
-        Restart = "on-failure";
-        RestartSec = 5;
-      };
-      Install.WantedBy = [ "default.target" ];
-    };
-
-    # NOT pkgs.mcp-proxy (a different tool). This is the uv-installed PyPI one,
-    # which keeps its interpreter under ~/.local/share/uv.
-    mcp-proxy = {
-      Unit.Description = "Centralized MCP proxy (all stdio servers)";
-      Service = {
-        Type = "simple";
-        Environment = [ "PATH=${hm}/.local/bin:/run/current-system/sw/bin" ];
-        ExecStart = "${hm}/.local/bin/mcp-proxy --port 8000 --named-server-config ${hm}/.config/mcp-proxy/servers.json";
-        Restart = "on-failure";
-        RestartSec = 3;
-      };
-      Install.WantedBy = [ "default.target" ];
-    };
-
     mega-mount = {
       Unit = {
         Description = "MEGA cloud storage mount";

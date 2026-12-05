@@ -20,7 +20,7 @@ and a broken boot.
   (`action="search"` then `action="info"`) or `env -u LD_LIBRARY_PATH nix search nixpkgs#<term>`.
   Never write an attribute name from memory.
 - **The MCP tool knows upstream nixpkgs only.** It does not see this repo's overlays (chaotic/nyx,
-  NUR) or the custom packages in `pkgs/`. If something is missing from it, check those sources before
+  windscribe, the local `pkgs/` set). If something is missing from it, check those sources before
   concluding it does not exist.
 - **Check before adding anything.** It may already be installed, or be deliberately excluded. Scan
   `modules/`/`nixos/` for the package; the vault's packaging ledger holds the exclusion list.
@@ -31,7 +31,7 @@ and a broken boot.
 |---|---|---|
 | `modules/` | Home Manager — **shared by every host** | `home.packages`, `home.file`, `systemd.user.*`, `programs.*` — what the *user* wants on any machine |
 | `nixos/` | NixOS — **shared by every host** | policy true of every host: `services.*`, `users.users`, `environment.systemPackages`. Nothing machine-specific |
-| `hosts/<name>/` | per-host, NixOS **and** Home Manager | `hardware.nix` (UUIDs, GPUs), `boot.nix` (only the panel: Limine wallpaper + interface resolution), `networking.hostName`, `hm.nix` (that host's Home Manager aggregator), its `flatpaks.nix` app list, and any host-only service |
+| `hosts/<name>/` | per-host, NixOS **and** Home Manager | `hardware.nix` (UUIDs, GPUs, the ESP), `networking.hostName`, `hm.nix` (that host's Home Manager aggregator), its `flatpaks.nix` app list, and any host-only service |
 | `pkgs/` | overlay | custom packages; `default.nix` is the overlay function |
 | `scripts/` | raw shell | wrapped into derivations by `pkgs/scripts.nix` |
 | `themes/` | vendored | the Carl KDE/GTK theme suite |
@@ -73,10 +73,10 @@ because NUR's 2026-11-03 revision cannot be unpacked. Re-adding it means re-addi
 3. **Package config lives in `flake.nix`, not `~/.config/nixpkgs`.** Because `pkgs` is passed
    explicitly to `homeManagerConfiguration`, home-manager ignores its own `nixpkgs.config`.
    `allowUnfree`, overlays, and `permittedInsecurePackages` must be in `flake.nix`.
-4. **Keep the Limine settings on `lib.mkDefault`** in `nixos/boot.nix` — never `mkForce` them.
-   Same caution for `efiSupport`, `efiInstallAsRemovable`, `maxGenerations`, `canTouchEfiVariables`.
-   The loader, kernel and boot console are shared policy; only the wallpaper and interface
-   resolution are per-host (`hosts/<name>/boot.nix`).
+4. **Lanzaboote owns the loader.** `boot.loader.systemd-boot.enable` is `lib.mkForce false` so
+   systemd-boot cannot also claim the ESP; keep `boot.kernelPackages` and
+   `boot.loader.efi.canTouchEfiVariables` on `lib.mkDefault` so a host can override them.
+   The loader, kernel and boot console are shared policy.
 5. **`rootflags=` is derived** from `fileSystems."/".options`; never hardcode it, and do not add
    `subvol=@` or `x-initrd.mount` to `/`.
 6. **plasma-manager: leave `lookAndFeel` unset** — it clashes with the explicit theme block.
@@ -113,4 +113,4 @@ in `treefmt.toml`) is authoritative for layout — do not hand-format. `_sources
 ## Documentation
 
 This repo carries only this file and the config. The two "why" documents — the packaging ledger and
-the CachyOS→NixOS / systemd-boot→Limine runbook — live in Vesta's vault, not the repo.
+the CachyOS→NixOS / bootloader-migration runbook — live in Vesta's vault, not the repo.

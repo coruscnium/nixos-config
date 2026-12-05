@@ -6,8 +6,8 @@
 }:
 
 # Boot policy every host shares: the loader choice, the kernel, the boot console, and
-# the derived kernel params. Anything that depends on the panel or the disk --
-# the Limine wallpaper and interface resolution -- stays in hosts/<name>/boot.nix.
+# the derived kernel params. Anything that depends on the disk -- the ESP, the UUIDs --
+# stays in hosts/<name>/hardware.nix.
 {
   # rootflags is DERIVED from fileSystems."/" and emitted only when it names a
   # subvolume. A root that is the btrfs DEFAULT subvolume (no subvol=) gets

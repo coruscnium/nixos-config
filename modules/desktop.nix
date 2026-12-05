@@ -4,15 +4,12 @@
 # pkgs.kdePackages; the bare names are throwing aliases.
 {
   home.packages = with pkgs; [
-    kdePackages.ark
-    kdePackages.dolphin
+    # ark, dolphin, kate, konsole, okular and spectacle are NOT listed: plasma6's
+    # own module installs them system-wide (its optionalPackages set). Naming them
+    # here too would install them twice (AGENTS rule 11). filelight and
+    # partitionmanager are home-only because plasma6 does not ship them.
     kdePackages.filelight
-    kdePackages.kamoso
-    kdePackages.kate
-    kdePackages.konsole
-    kdePackages.okular
     kdePackages.partitionmanager
-    kdePackages.spectacle
 
     micro # terminal editor, preferred sudoedit
     wallpaper-engine-kde-plugin # pkgs/wallpaper-engine.nix (CaptSilver fork)

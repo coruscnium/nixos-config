@@ -14,7 +14,6 @@
     jdk17
     rustc
     cargo
-    python3Packages.keyboard
 
     # VRChat avatar toolchain. ALCOM is the Linux Creator Companion -- it creates
     # and manages Unity projects and their VPM packages. The editor it drives is a

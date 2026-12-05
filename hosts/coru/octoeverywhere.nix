@@ -1,6 +1,6 @@
 # OctoEverywhere Companion — Elegoo Centauri Carbon 2
 #
-# NixOS SYSTEM MODULE (imported by nixos/default.nix). The image is pinned in
+# NixOS SYSTEM MODULE (imported by hosts/coru/default.nix). The image is pinned in
 # ./octoeverywhere-image.nix and fetched at build time, so there is no registry
 # pull at unit start. Replaces the old ~/.config/systemd/user unit.
 

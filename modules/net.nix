@@ -1,7 +1,6 @@
 { pkgs, ... }:
 
-# Torrents, downloads, cloud storage and file sync. lsyncd and wireguard-tools
-# are backed by the systemd user units in modules/services.nix.
+# Torrents, downloads, cloud storage and file sync.
 {
   home.packages = with pkgs; [
     qbittorrent
@@ -13,7 +12,6 @@
     megacmd
     megasync
 
-    lsyncd
     wireguard-tools
   ];
 }
