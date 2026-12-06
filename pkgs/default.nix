@@ -7,6 +7,7 @@
   butterPkg,
   ginrosePkg,
   shellconfPkgs,
+  hyprExpoSrc,
 }:
 final: prev:
 let
@@ -168,4 +169,10 @@ in
   # a wrapper around quickshell that reads the live QML tree, so an edit plus a
   # shell restart shows up with nothing to rebuild.
   shellconf = shellconfPkgs.default;
+
+  # ---------------------------------------------------------------- hypr-expo
+  # Hyprland workspace overview (flake input hypr-expo). Built through the
+  # plugin's own default.nix against pkgs.hyprland, so the closure keeps one
+  # compositor instead of the second Hyprland the plugin's flake would bring.
+  hyprexpo = prev.callPackage (import "${hyprExpoSrc}/default.nix") { };
 }

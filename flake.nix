@@ -129,6 +129,16 @@
       url = "path:/home/coru/Projects/ShellConf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # hypr-expo -- Exposé-style workspace overview plugin for Hyprland, the
+    # maintained fork of the original hyprwm/hyprexpo (which no longer exists).
+    # Its flake pins the exact Hyprland rev we run, but pkgs/default.nix builds
+    # it against pkgs.hyprland so the closure keeps one compositor. Bump with
+    # `nix flake update hypr-expo` only alongside a Hyprland bump.
+    hypr-expo = {
+      url = "github:sandwichfarm/hyprexpo";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -147,6 +157,7 @@
       lanzaboote,
       eacnix,
       shellconf,
+      hypr-expo,
       ...
     }:
     let
@@ -188,6 +199,7 @@
               ginrosePkg
               shellconfPkgs
               ;
+            hyprExpoSrc = hypr-expo.outPath;
           })
           windscribe.overlays.default
           chaotic.overlays.default
@@ -235,6 +247,7 @@
                     ginrosePkg
                     shellconfPkgs
                     ;
+                  hyprExpoSrc = hypr-expo.outPath;
                 })
                 windscribe.overlays.default
                 chaotic.overlays.default

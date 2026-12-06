@@ -128,6 +128,10 @@
   };
   environment.sessionVariables.NIXOS_OZONE_WL = "1"; # Wayland for Electron
 
+  # The hypr-expo plugin's store path, read by HyprConf at session start to
+  # `hyprctl plugin load`. Nix owns the path, HyprConf owns the load.
+  environment.sessionVariables.HYPR_PLUGIN_DIR = "${pkgs.hyprexpo}";
+
   # MUST be "kde" on Plasma -- "qt6ct" makes app widgets read qt6ct's palette while
   # Plasma chrome stays dark (the half-light/half-dark bug).
   environment.sessionVariables.QT_QPA_PLATFORMTHEME = "kde";
