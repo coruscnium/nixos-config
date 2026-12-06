@@ -132,6 +132,11 @@
   # `hyprctl plugin load`. Nix owns the path, HyprConf owns the load.
   environment.sessionVariables.HYPR_PLUGIN_DIR = "${pkgs.hyprexpo}";
 
+  # MEGAsync's InfoDialog is a popup that hides itself on focus-out. This makes
+  # it a regular window instead (InfoDialog.cpp reads it via getValue), so it
+  # stays open without stealing focus.
+  environment.sessionVariables.USE_MEGASYNC_AS_REGULAR_WINDOW = "1";
+
   # MUST be "kde" on Plasma -- "qt6ct" makes app widgets read qt6ct's palette while
   # Plasma chrome stays dark (the half-light/half-dark bug).
   environment.sessionVariables.QT_QPA_PLATFORMTHEME = "kde";

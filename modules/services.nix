@@ -20,7 +20,7 @@
   systemd.user.services = {
     mega-mount = {
       Unit = {
-        Description = "MEGA cloud storage mount";
+        Description = "MEGAcmd server with the persistent FUSE mount";
         After = [ "network-online.target" ];
         Wants = [ "network-online.target" ];
       };
@@ -35,8 +35,25 @@
             ]
           }"
         ];
-        ExecStart = "${pkgs.bash}/bin/sh -c 'mega-cmd-server & sleep 3 && mega-fuse-enable %h/MEGA && wait'";
-        ExecStop = "${pkgs.bash}/bin/sh -c 'mega-fuse-disable %h/MEGA 2>/dev/null; mega-quit 2>/dev/null; pkill mega-cmd-server'";
+        # The server runs in the foreground so systemd tracks the real process.
+        # A hard stop can leave $HOME/MEGA as a dead mount ("Transport endpoint
+        # is not connected"), which makes the next fuse-enable fail -- clear it.
+        ExecStart = "${pkgs.writeShellScript "mega-mount-start" ''
+          set -eu
+          /run/wrappers/bin/fusermount3 -u "$HOME/MEGA" 2>/dev/null || true
+          exec ${pkgs.megacmd}/bin/mega-cmd-server
+        ''}";
+        # The mount is persistent (fuse-add, PERSISTENT YES) but the server does
+        # not re-enable it on start, so ask for it once the server is up.
+        ExecStartPost = "${pkgs.writeShellScript "mega-mount-enable" ''
+          set -eu
+          for _ in $(seq 1 30); do
+            ${pkgs.megacmd}/bin/mega-exec fuse-enable MEGA >/dev/null 2>&1 && exit 0
+            sleep 1
+          done
+          exit 1
+        ''}";
+        ExecStop = "${pkgs.megacmd}/bin/mega-exec fuse-disable MEGA";
         Restart = "on-failure";
         RestartSec = 10;
       };
