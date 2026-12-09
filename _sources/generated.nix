@@ -17,11 +17,11 @@
   };
   cherry-studio = {
     pname = "cherry-studio";
-    version = "2.2.6";
+    version = "2.2.7";
     src = fetchurl {
-      url = "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.6/Cherry-Studio-2.2.6-linux-x64.AppImage";
-      name = "Cherry-Studio-2.2.6-linux-x64.AppImage";
-      sha256 = "sha256-of+OSQPd3V+KixTn5PLJ4UH5nGH3tfzsfW1WsfCktIs=";
+      url = "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.7/Cherry-Studio-2.2.7-linux-x64.AppImage";
+      name = "Cherry-Studio-2.2.7-linux-x64.AppImage";
+      sha256 = "sha256-Tjlb7zYdXzzsfcwj28EZJ9ZigHChBfmzVRpcfRCZS8k=";
     };
   };
   elegooslicer = {
@@ -35,11 +35,11 @@
   };
   equibop = {
     pname = "equibop";
-    version = "3.3.4";
+    version = "3.3.6";
     src = fetchurl {
-      url = "https://github.com/Equicord/Equibop/releases/download/v3.3.4/equibop-3.3.4.tar.gz";
-      name = "equibop-3.3.4.tar.gz";
-      sha256 = "sha256-Zu1mdRhduacTDu3wCyJOkj8t/9EeqiBwiULAueA+2d0=";
+      url = "https://github.com/Equicord/Equibop/releases/download/v3.3.6/equibop-3.3.6.tar.gz";
+      name = "equibop-3.3.6.tar.gz";
+      sha256 = "sha256-U7zLKv7s48ZymH6RV+T7TjHwXzw9ebV989zT1NtPYDg=";
     };
   };
 }
