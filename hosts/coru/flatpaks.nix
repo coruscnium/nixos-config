@@ -22,6 +22,10 @@
 
     packages = [
       "org.vinegarhq.Sober"
+      # Roblox via the *macOS* client. Replaced ginrose 2026-12-09 -- ginrose
+      # was a flake input whose Rust tree rebuilt on every nixpkgs bump. Quadra
+      # bundles its own Rosemary and updates with the flatpak timer.
+      "org.quadrahq.Quadra"
       "app.fluxer.Fluxer"
       "com.github.tchx84.Flatseal"
       "com.stremio.Stremio"

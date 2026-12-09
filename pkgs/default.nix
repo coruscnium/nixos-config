@@ -5,7 +5,6 @@
 {
   rosemaryPkg,
   butterPkg,
-  ginrosePkg,
   shellconfPkgs,
   hyprExpoSrc,
 }:
@@ -40,6 +39,13 @@ in
   # System-wide Carl suite for the Plasma Login Manager greeter, which cannot see
   # coru's home.
   carl-theme = prev.callPackage ./carl-theme.nix { themesDir = ../themes; };
+
+  # -------------------------------------------------------------------- floorp
+  # nixpkgs removed everything floorp on 2026-11-27; it is Coru's daily browser,
+  # so the package lives in ./floorp-bin.nix and is wrapped here the way
+  # nixpkgs used to wrap it.
+  floorp-bin-unwrapped = prev.callPackage ./floorp-bin.nix { };
+  floorp-bin = prev.wrapFirefox final.floorp-bin-unwrapped { pname = "floorp-bin"; };
 
   # ----------------------------------------------------------------- reigntweak
   # Elden Ring: Nightreign ultrawide / 60 FPS patcher, built from source (plain
@@ -108,15 +114,9 @@ in
   };
 
   # ------------------------------------------------------------------- r2modman
-  # nixpkgs' r2modman takes the unpinned `electron`, which is 45 here, and
-  # Electron 45 dropped the Buffer shim that sandboxed renderers used to get.
-  # The renderer does Buffer.from() on every mod download and on the
-  # Thunderstore cover-image cache, so on 45 each install/update dies with
-  # "Buffer is not defined" and the profile never moves. 44 is the newest major
-  # that still ships the shim. Upstream builds against 38.8.6, but nixpkgs marks
-  # 39-42 EOL and insecure, so this is as close as we can pin without
-  # permittedInsecurePackages.
-  r2modman = prev.r2modman.override { electron = prev.electron_44; };
+  # No override. nixpkgs' r2modman now takes electron_44 directly (the Buffer
+  # shim Electron 45 removed is why), so the old `override { electron = ...; }`
+  # became an unexpected-argument error when that argument was dropped.
 
   # --------------------------------------------------------------------- pince
   # pince needs no override on this nixpkgs. The makeWrapperArgs re-split that
@@ -154,15 +154,6 @@ in
   # same reason as rosemary: nixos/ and modules/ see one attribute, not the
   # flake output, and every host installs the identical store path.
   butter = butterPkg;
-
-  # ---------------------------------------------------------------- ginrose
-  # Roblox launcher (flake.nix). Upstream's package already wraps its own
-  # Rosemary fork -- video decode, drag and drop, the present/cursor fixes --
-  # so nothing here needs pkgs.rosemary. That fork is a second rosemary build
-  # in the closure; swapping it for pkgs.rosemary is one line in flake.nix
-  # (pass `rosemary = pkgs.rosemary` to its package function) at the cost of
-  # those fixes. Mic input and Ctrl-as-Command are upstream and survive either.
-  ginrose = ginrosePkg;
 
   # ------------------------------------------------------------ shellconf shell
   # The Hyprland session's shell (flake input shellconf -> ~/Projects/ShellConf):

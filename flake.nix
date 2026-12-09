@@ -85,26 +85,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Ginrose -- Roblox launcher built around Rosemary. We take its own flake
-    # output rather than packaging it in pkgs/: upstream's flake already builds
-    # the package AND passes a Rosemary build, which hand-packaging would lose.
-    # Tracks main, so `nix flake update ginrose` moves it.
-    #
-    # WHICH Rosemary, though: ginrose's default input is its own fork
-    # (nunreasonable/rosemary), and the fork at ref ginrose-0.3.7 dies inside
-    # RADV on the 9070 XT -- radv_shader_part_cache_get calls a null ops table at
-    # the first vkCmdDraw, ~6 s into the client. Upstream main runs the same
-    # Roblox.app without faulting, and ginrose's own flake.nix says to point
-    # this input at github:microlift/rosemary for the upstream one. It is still
-    # a second Rosemary build in the closure -- ginrose takes upstream's
-    # `default` output, pkgs.rosemary is built with the fullnative profile.
-    # Drop this override once the fork's crashes are fixed upstream.
-    ginrose = {
-      url = "github:nunreasonable/ginrose";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rosemary.follows = "rosemary";
-    };
-
     # CoruFrame -- Coru's own Warframe companion (relic HUD, inventory ledger,
     # market tools). Ships packages plus NixOS/home-manager modules. Its Rust and
     # Tauri builds are pinned by cargoHash/pnpmDeps, so it must follow our nixpkgs
@@ -152,7 +132,6 @@
       rosemary,
       butter,
       coruframe,
-      ginrose,
       bootvine,
       lanzaboote,
       eacnix,
@@ -169,11 +148,6 @@
 
       # Butter's flake exposes `butter` and `default` as the same derivation.
       butterPkg = butter.packages.${system}.butter;
-
-      # Ginrose's flake builds the package with its own Rosemary fork already on
-      # the wrapper's PATH. `ginrose-studio` is the same derivation with
-      # flavor = "ginrose-studio" if Coru ever wants it.
-      ginrosePkg = ginrose.packages.${system}.ginrose;
 
       # ShellConf's package: a wrapper that points quickshell at the live tree.
       # See shellconf/flake.nix.
@@ -196,7 +170,6 @@
             inherit
               rosemaryPkg
               butterPkg
-              ginrosePkg
               shellconfPkgs
               ;
             hyprExpoSrc = hypr-expo.outPath;
@@ -244,7 +217,6 @@
                   inherit
                     rosemaryPkg
                     butterPkg
-                    ginrosePkg
                     shellconfPkgs
                     ;
                   hyprExpoSrc = hypr-expo.outPath;

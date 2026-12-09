@@ -120,14 +120,13 @@ in
       "x-scheme-handler/cherrystudio" = "CherryStudio.desktop";
       "x-scheme-handler/ror2mm" = "r2modman.desktop";
 
-      # Roblox player deep links. Was Sober, then nutmeg; ginrose took it on
-      # 2026-11-07 -- the *macOS* client through its patched Rosemary. Coru still
-      # runs Sober too and keeps it reachable in KDE's "Open with" without an entry
-      # here: Sober's own .desktop declares both schemes. Unlike nutmeg's, this id
-      # ships inside the ginrose package, so it cannot dangle. roblox-studio*/
-      # place/model stay on Vinegar.
-      "x-scheme-handler/roblox" = "me.daeese.apps.ginrose.player.desktop";
-      "x-scheme-handler/roblox-player" = "me.daeese.apps.ginrose.player.desktop";
+      # Roblox player deep links. Was Sober, then nutmeg, then ginrose. Back to
+      # Sober now that Quadra is the launcher: Quadra's .desktop declares no
+      # MimeType at all and its Exec takes no URL, so it cannot own a scheme.
+      # Deep links take the Android client; Quadra is opened directly and joins
+      # by pasted link. roblox-studio*/place/model stay on Vinegar.
+      "x-scheme-handler/roblox" = "org.vinegarhq.Sober.desktop";
+      "x-scheme-handler/roblox-player" = "org.vinegarhq.Sober.desktop";
     };
 
   # Kept so "open with" ordering matches what KDE had written by hand.

@@ -16,12 +16,10 @@
     # config) carries into the game.
     epic-games-launcher
 
-    # Roblox via the *macOS* client: ginrose (flake input, pkgs/default.nix)
-    # boots it through its own patched Rosemary build, where vinegar/Sober run
-    # the Android one. Two independent clients -- installing ginrose does not
-    # disturb Sober. modules/mimeapps.nix points the roblox: URL handlers at it.
-    # Replaced nutmeg on 2026-11-07.
-    ginrose
+    # Roblox is Quadra now, a flatpak (hosts/coru/flatpaks.nix) -- it bundles its
+    # own Rosemary, so nothing here builds. Ginrose was a flake input until
+    # 2026-12-09; every nixpkgs bump rebuilt its Rust tree, and its tests are
+    # not sandbox-safe.
 
     # Butter is the GUI over rosemary: runners (Rosemary builds) and bottles
     # (prefixes). Installed from the flake input; it downloads its runners, so

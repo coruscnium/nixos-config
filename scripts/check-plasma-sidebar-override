@@ -23,7 +23,11 @@ flake="$(cd "$(dirname "$0")/.." && pwd)"
 host="$(hostname)"
 
 attr="nixosConfigurations.$host.pkgs.kdePackages.plasma-desktop"
-pkg="$(env -u LD_LIBRARY_PATH nix eval --raw "$flake#$attr.outPath" 2>/dev/null)"
+# Evaluate *and* realize. `nix eval --out-path` hands back a store path the
+# build may not have produced yet -- right after `nix flake update` moves
+# plasma-desktop that path is almost never on disk, and this check then reports
+# "could not be resolved" instead of answering.
+pkg="$(env -u LD_LIBRARY_PATH nix build --no-link --print-out-paths "$flake#$attr" 2>/dev/null)"
 shell="$pkg/share/plasma/shells/org.kde.plasma.desktop"
 
 if [ -z "$pkg" ] || [ ! -d "$shell" ]; then
