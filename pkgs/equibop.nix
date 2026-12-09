@@ -32,6 +32,7 @@
   libgbm,
   libGL,
   libice,
+  libnotify,
   libpulseaudio,
   libsm,
   libx11,
@@ -83,6 +84,7 @@ stdenv.mkDerivation {
     libgbm
     libGL
     libice
+    libnotify
     libpulseaudio
     libsm
     libx11
@@ -100,6 +102,11 @@ stdenv.mkDerivation {
     nss
     systemd
   ];
+
+  # Electron dlopen()s libnotify; it is never a NEEDED entry, so
+  # autoPatchelfHook only adds it to the RPATH when listed here. Without it
+  # Electron disables notifications outright.
+  runtimeDependencies = [ libnotify ];
 
   # The release binary is already stripped upstream; re-stripping 230 MB of
   # Electron every build buys nothing.
@@ -157,10 +164,14 @@ stdenv.mkDerivation {
     # libGL is libglvnd. Chromium's ANGLE dlopen()s libEGL.so.1, which is the
     # libglvnd dispatcher, not the Mesa driver in /run/opengl-driver. The binary
     # links it but does not carry it in RUNPATH, so it must be on the path.
+    #
+    # Electron's notification backend dlopen()s libnotify; without it the app
+    # silently runs with notifications disabled.
     LD_LIBRARY_PATH=${
       lib.makeLibraryPath [
         glib
         libGL
+        libnotify
         libpulseaudio
         pipewire
         stdenv.cc.cc.lib
@@ -173,11 +184,16 @@ stdenv.mkDerivation {
     # so the app lands on 1.6125 against a 1.2 screen and 1.68 against the 1.25
     # portrait -- UI a third too big, window wider than the monitor. Pinning the base
     # to 1 leaves the factor equal to the output's own scale (measured 1.2 and 1.25).
+    # Keep the renderer running when Discord sits on an inactive workspace;
+    # Chromium otherwise backgrounds/occludes it and Discord sends nothing.
     exec ${placeholder "out"}/opt/equibop/equibop \
       --force-device-scale-factor=1 \
       --ozone-platform-hint=auto \
       --enable-features=WaylandWindowDecorations \
       --enable-wayland-ime=true \
+      --disable-renderer-backgrounding \
+      --disable-background-timer-throttling \
+      --disable-backgrounding-occluded-windows \
       "$@"
     WRAPPER
     chmod +x $out/bin/equibop
