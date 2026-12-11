@@ -6,6 +6,7 @@
   rosemaryPkg,
   butterPkg,
   shellconfPkgs,
+  astraAirlockPkg,
   hyprExpoSrc,
 }:
 final: prev:
@@ -36,9 +37,18 @@ in
   beautysolar = prev.callPackage ./beautysolar.nix { };
   openmono = prev.callPackage ./openmono.nix { };
   olsvr = prev.callPackage ./olsvr.nix { };
-  # System-wide Carl suite for the Plasma Login Manager greeter, which cannot see
-  # coru's home.
+  # System-wide Carl suite, for anything outside coru's home profile (the
+  # greeter no longer needs it -- Airlock draws its own UI).
   carl-theme = prev.callPackage ./carl-theme.nix { themesDir = ../themes; };
+
+  # Airlock 2.x, republished from the flake input. Its derivation omits
+  # meta.mainProgram, and nixpkgs' display-manager module calls lib.getExe on
+  # it -- getExe throws rather than guessing, so supply the name here.
+  astra-airlock = astraAirlockPkg.overrideAttrs (old: {
+    meta = (old.meta or { }) // {
+      mainProgram = "astra-airlock";
+    };
+  });
 
   # -------------------------------------------------------------------- floorp
   # nixpkgs removed everything floorp on 2026-11-27; it is Coru's daily browser,

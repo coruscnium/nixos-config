@@ -8,8 +8,19 @@
 # Plasma 6 desktop and everything the session needs.
 {
   # ---- Display manager ------------------------------------------------------
-  services.displayManager."plasma-login-manager".enable = true;
-  services.displayManager.defaultSession = "plasma";
+  # Airlock over greetd. It remembers the last session per user in
+  # /var/cache/astra-airlock/greeter.json, so the first pick sticks and
+  # services.displayManager.defaultSession (GDM/SDDM-only) is not needed. cage
+  # keeps the greeter off the Hyprland version treadmill, and --only stops it
+  # lighting DP-2 and HDMI-A-1 -- Airlock drives wlr-randr itself.
+  services.displayManager.airlock = {
+    enable = true;
+    package = pkgs.astra-airlock;
+    extraArgs = [
+      "--only"
+      "DP-1"
+    ];
+  };
 
   services.desktopManager.plasma6.enable = true;
   services.xserver.enable = true;
@@ -149,12 +160,12 @@
   # making capture promptless. The GTK frontend stays per-user (modules/media.nix).
   programs.gpu-screen-recorder.enable = true;
 
-  # ---- Login screen theming ------------------------------------------------
-  # The Plasma Login Manager greeter runs as its own user (plasmalogin, home
-  # /var/lib/plasmalogin) and cannot read coru's home or per-user profile, so
-  # whatever it should show has to be in /run/current-system/sw.
+  # ---- Themes outside coru's profile ---------------------------------------
+  # Carl is user-side now (modules/theming.nix), plain files in ~/.local/share.
+  # These two stay system-wide: Plasma resolves the icon theme through
+  # XDG_DATA_DIRS, and Steam's sandbox cannot see the user profile, so the
+  # cursor theme has to be in a tree it can reach.
   environment.systemPackages = with pkgs; [
-    carl-theme # colour scheme + Look-and-Feel + desktop theme + Aurorae
     beautysolar # icon theme (see pkgs/beautysolar.nix)
     bibata-cursors # cursor theme (nixpkgs name -- not bibata-cursor-theme)
   ];
@@ -178,53 +189,4 @@
   # OpenMono Nerd is under test as the monospace default (2026-12-02). Keep the
   # KDE fixed font and kitty's font_family in step with this.
   fonts.fontconfig.defaultFonts.monospace = [ "OpenMono Nerd" ];
-
-  # ---- Make the greeter match the desktop -----------------------------------
-  # PLM's "Apply Plasma Settings" copies these files into the greeter's home at
-  # runtime (PlasmaLoginAuthHelper::sync()); do the same at boot. Copies whatever
-  # the last home-manager activation wrote and never fails the boot.
-  systemd.services.plasmalogin-sync-settings = {
-    description = "Copy coru's Plasma settings into the plasmalogin greeter home";
-    before = [ "plasmalogin.service" ];
-    wantedBy = [ "multi-user.target" ];
-    unitConfig.ConditionPathExists = "/home/coru/.config/kdeglobals";
-    serviceConfig = {
-      Type = "oneshot";
-      RemainAfterExit = true;
-      ExecStart = pkgs.writeShellScript "plasmalogin-sync-settings" ''
-        set -eu
-        src=/home/coru/.config
-        dst=/var/lib/plasmalogin
-        install -d -m 0750 -o plasmalogin -g plasmalogin "$dst/.config"
-        for f in kxkbrc kdeglobals plasmarc plasma-localerc kcminputrc kwinoutputconfig.json; do
-          if [ -f "$src/$f" ]; then
-            install -m 0644 -o plasmalogin -g plasmalogin "$src/$f" "$dst/.config/$f"
-          fi
-        done
-        if [ -f "$src/fontconfig/fonts.conf" ]; then
-          install -d -m 0750 -o plasmalogin -g plasmalogin "$dst/.config/fontconfig"
-          install -m 0644 -o plasmalogin -g plasmalogin \
-            "$src/fontconfig/fonts.conf" "$dst/.config/fontconfig/fonts.conf"
-        fi
-
-        # The greeter's XDG_DATA_DIRS is only the session desktops dir, NOT
-        # /run/current-system/sw/share, so the Carl suite linked there is
-        # invisible to it and it renders missing-SVG garbage. $HOME/.local/share
-        # is always on Qt's search path, so link the theme/icon/cursor trees that
-        # the synced kdeglobals + plasmarc name into there.
-        sw=/run/current-system/sw/share
-        for d in plasma/desktoptheme plasma/look-and-feel color-schemes aurorae/themes icons; do
-          install -d -m 0755 -o plasmalogin -g plasmalogin "$dst/.local/share/$d"
-        done
-        ln -sfn "$sw/plasma/desktoptheme/Carl"    "$dst/.local/share/plasma/desktoptheme/Carl"
-        ln -sfn "$sw/plasma/look-and-feel/Carl"   "$dst/.local/share/plasma/look-and-feel/Carl"
-        ln -sfn "$sw/color-schemes/Carl.colors"   "$dst/.local/share/color-schemes/Carl.colors"
-        ln -sfn "$sw/aurorae/themes/Carl"         "$dst/.local/share/aurorae/themes/Carl"
-        ln -sfn "$sw/icons/BeautySolar"           "$dst/.local/share/icons/BeautySolar"
-        ln -sfn "$sw/icons/Bibata-Modern-Classic" "$dst/.local/share/icons/Bibata-Modern-Classic"
-
-        rm -rf "$dst/.cache"
-      '';
-    };
-  };
 }

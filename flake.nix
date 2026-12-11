@@ -119,6 +119,17 @@
       url = "github:sandwichfarm/hyprexpo";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Airlock -- the greetd greeter Coru picked 2026-12-09. nixpkgs carries
+    # 1.3.0, which cannot run under Hyprland. Tracks main rather than the
+    # v2.1.0 tag: the tag's derivation looks for QtQml.prl under qtbase's lib,
+    # where a split-Qt nixpkgs does not put it, and dies in qt-build-utils.
+    # main adds a qt6-combined qmake wrapper and still reports 2.1.0. The lock
+    # holds the commit; `nix flake update airlock` moves it.
+    airlock = {
+      url = "github:AstraSuite/Airlock";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -137,6 +148,7 @@
       eacnix,
       shellconf,
       hypr-expo,
+      airlock,
       ...
     }:
     let
@@ -152,6 +164,9 @@
       # ShellConf's package: a wrapper that points quickshell at the live tree.
       # See shellconf/flake.nix.
       shellconfPkgs = shellconf.packages.${system};
+
+      # Airlock's flake exposes the greeter as `default` and `astra-airlock`.
+      astraAirlockPkg = airlock.packages.${system}.default;
 
       # Nyx's proton-cachyos-bin_x86_64_v3 forwards through the deprecated
       # `proton-cachyos` alias, which warns on every evaluation. Shadow the
@@ -171,6 +186,7 @@
               rosemaryPkg
               butterPkg
               shellconfPkgs
+              astraAirlockPkg
               ;
             hyprExpoSrc = hypr-expo.outPath;
           })
@@ -218,6 +234,7 @@
                     rosemaryPkg
                     butterPkg
                     shellconfPkgs
+                    astraAirlockPkg
                     ;
                   hyprExpoSrc = hypr-expo.outPath;
                 })

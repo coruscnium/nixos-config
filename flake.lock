@@ -1,5 +1,26 @@
 {
   "nodes": {
+    "airlock": {
+      "inputs": {
+        "m3shapes": "m3shapes",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1794859319,
+        "narHash": "sha256-PnkXIsRV5SSAcnLYQknKA5G8fWnJuYTtmRAVYLifAkQ=",
+        "owner": "AstraSuite",
+        "repo": "Airlock",
+        "rev": "9fe1b47625a77ca950b72bf84de6bd19ea7db1c0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AstraSuite",
+        "repo": "Airlock",
+        "type": "github"
+      }
+    },
     "aquamarine": {
       "inputs": {
         "hyprutils": [
@@ -728,6 +749,23 @@
         "type": "github"
       }
     },
+    "m3shapes": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1781017666,
+        "narHash": "sha256-kfHyzZaPHgqZML48OA+5JwBOsLdQJ2ci/aGPShvUB4Y=",
+        "owner": "soramanew",
+        "repo": "m3shapes",
+        "rev": "bdc327b29f95394a732baf3c9b19658ba23755b6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "soramanew",
+        "repo": "m3shapes",
+        "rev": "bdc327b29f95394a732baf3c9b19658ba23755b6",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1791644268,
@@ -845,6 +883,7 @@
     },
     "root": {
       "inputs": {
+        "airlock": "airlock",
         "bootvine": "bootvine",
         "butter": "butter",
         "chaotic": "chaotic",
