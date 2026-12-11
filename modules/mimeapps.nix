@@ -99,6 +99,23 @@ in
 {
   xdg.mimeApps.enable = true;
 
+  # Quadra handles roblox:// links on its command line -- main.rs sets
+  # HANDLES_COMMAND_LINE and command_line.rs routes a bare URI to a Roblox
+  # launch -- but its own desktop entry declares no MimeType and no %U, so
+  # nothing can route a link to it. This entry fills exactly that gap. NoDisplay
+  # keeps it out of the menu; the real Quadra entry stays the visible one.
+  xdg.dataFile."applications/quadra-roblox.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Quadra
+    Comment=Open Roblox links in Quadra
+    Exec=flatpak run org.quadrahq.Quadra %U
+    Icon=org.quadrahq.Quadra
+    Terminal=false
+    NoDisplay=true
+    MimeType=x-scheme-handler/roblox;x-scheme-handler/roblox-player;
+  '';
+
   xdg.mimeApps.defaultApplications =
     lib.genAttrs videoMimeTypes (_: "umpv.desktop")
     // lib.genAttrs imageMimeTypes (_: "org.kde.gwenview.desktop")
@@ -120,13 +137,11 @@ in
       "x-scheme-handler/cherrystudio" = "CherryStudio.desktop";
       "x-scheme-handler/ror2mm" = "r2modman.desktop";
 
-      # Roblox player deep links. Was Sober, then nutmeg, then ginrose. Back to
-      # Sober now that Quadra is the launcher: Quadra's .desktop declares no
-      # MimeType at all and its Exec takes no URL, so it cannot own a scheme.
-      # Deep links take the Android client; Quadra is opened directly and joins
-      # by pasted link. roblox-studio*/place/model stay on Vinegar.
-      "x-scheme-handler/roblox" = "org.vinegarhq.Sober.desktop";
-      "x-scheme-handler/roblox-player" = "org.vinegarhq.Sober.desktop";
+      # Roblox player deep links. Was Sober, then nutmeg, then ginrose; now
+      # Quadra, through the handler entry above because upstream's own desktop
+      # file claims no scheme. roblox-studio*/place/model stay on Vinegar.
+      "x-scheme-handler/roblox" = "quadra-roblox.desktop";
+      "x-scheme-handler/roblox-player" = "quadra-roblox.desktop";
     };
 
   # Kept so "open with" ordering matches what KDE had written by hand.

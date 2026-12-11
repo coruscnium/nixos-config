@@ -3,19 +3,9 @@
 # app needs to reach is not.
 {
   services.flatpak = {
-    # Sober (Roblox) comes up a black window without the Discord IPC socket and
-    # an input device. Declared here once; every host installs the app.
-    overrides.settings."org.vinegarhq.Sober".Context = {
-      filesystems = [
-        "xdg-run/app/com.discordapp.Discord:create"
-        "xdg-run/discord-ipc-0"
-      ];
-      devices = [ "input" ];
-    };
-
-    # Quadra (Roblox via the macOS client). Same gaps: its Flathub manifest
-    # grants only network/ipc/wayland/pulseaudio/dri, so gamepads and Discord
-    # Rich Presence need the Sober treatment. VR is not wired yet -- that needs
+    # Quadra (Roblox via the macOS client) comes up without a usable controller
+    # or Discord Rich Presence otherwise: its Flathub manifest grants only
+    # network/ipc/wayland/pulseaudio/dri. VR is not wired yet -- that needs
     # hidraw and whatever socket WiVRn/Monado publishes; verify before adding.
     overrides.settings."org.quadrahq.Quadra".Context = {
       filesystems = [
