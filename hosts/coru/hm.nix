@@ -20,6 +20,7 @@
     # stripped section headers and cannot be wrapped.
     bs-manager
     ddmm # Helldivers 2 mod manager, Tauri binary (pkgs/ddmm.nix)
+    openmouse-desktop # mouse/keyboard configurator (pkgs/openmouse.nix)
     winboat
     vinegar
 

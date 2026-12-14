@@ -53,7 +53,15 @@
           done
           exit 1
         ''}";
-        ExecStop = "${pkgs.megacmd}/bin/mega-exec fuse-disable MEGA";
+        # mega-cmd-server ignores SIGTERM, so a bare signal burns the whole 90 s
+        # TimeoutStopSec on every shutdown before systemd kills it. mega-quit is
+        # the documented stop: it asks the server to exit and flushes state, and
+        # pending uploads resume on the next start. The timeout is a backstop.
+        ExecStop = "${pkgs.writeShellScript "mega-mount-stop" ''
+          ${pkgs.megacmd}/bin/mega-exec fuse-disable MEGA || true
+          ${pkgs.megacmd}/bin/mega-quit || true
+        ''}";
+        TimeoutStopSec = "15s";
         Restart = "on-failure";
         RestartSec = 10;
       };

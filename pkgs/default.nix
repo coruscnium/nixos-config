@@ -34,6 +34,7 @@ in
   elegooslicer = prev.callPackage ./elegooslicer.nix { };
   astra = prev.callPackage ./astra.nix { };
   ddmm = prev.callPackage ./ddmm.nix { };
+  openmouse-desktop = prev.callPackage ./openmouse.nix { };
   beautysolar = prev.callPackage ./beautysolar.nix { };
   openmono = prev.callPackage ./openmono.nix { };
   olsvr = prev.callPackage ./olsvr.nix { };

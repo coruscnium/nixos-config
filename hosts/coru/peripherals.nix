@@ -31,8 +31,21 @@
   # hibernate. Disable it on the device node (its parent hubs are already off).
   # "change" as well as "add" so `udevadm trigger` (run by every rebuild) repairs a
   # node whose value was reset without needing a replug.
+  #
+  # Then the OpenMouse rules. The app reaches mice over hidraw as the seated user;
+  # upstream's installer (or its "Fix permissions" button) would pkexec these in,
+  # but a pkexec from the session cannot complete on this host, and the rule is
+  # machine policy either way. `%S%p` is the sysfs path the helper walks back to
+  # the USB device; it only grants access when the HID descriptor declares a
+  # mouse, so keyboards and the receiver's other interfaces stay owner-only. The
+  # last rule covers the G502 X's spare keys (P-toggle macros) and the
+  # /dev/uinput node they type through.
   services.udev.extraRules = ''
     ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="046d", ATTR{idProduct}=="c098", ATTR{power/wakeup}="disabled"
+
+    SUBSYSTEM=="hidraw", SUBSYSTEMS=="usb", PROGRAM="/bin/sh ${pkgs.openmouse-desktop}/lib/udev/openmouse-desktop-is-mouse %S%p", TAG+="uaccess"
+    KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", TAG+="uaccess"
+    SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="046d", PROGRAM="/bin/sh ${pkgs.openmouse-desktop}/lib/udev/openmouse-desktop-is-mouse %S%p", TAG+="uaccess"
   '';
 
   # The rule is in the running generation, yet the device still reported

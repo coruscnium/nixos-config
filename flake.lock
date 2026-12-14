@@ -135,11 +135,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794891772,
-        "narHash": "sha256-289i3cFzSVvJSjxTEPxmX3qs5/i318WYRfVxJwIROfs=",
+        "lastModified": 1797154070,
+        "narHash": "sha256-nX7stKVcmteAdUawHfZP+Ybj9KVTaG5SvOIyFIuHVyc=",
         "owner": "coruscnium",
         "repo": "CoruFrame",
-        "rev": "12a5a2afba49a5d90abd5f51888e64ef1403af3a",
+        "rev": "ef45327524dc45641beac330a097c6c2670f00aa",
         "type": "github"
       },
       "original": {
@@ -1013,8 +1013,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1796532208,
-        "narHash": "sha256-AM9ADFJryLagIpBIeVxwguBZn0ved3s0Q48r6k/3Ek0=",
+        "lastModified": 1797063395,
+        "narHash": "sha256-vaT+LXkKJty3zvyHkT3dFCs4MFgpbAyb6fbdKEuZ7Lw=",
         "path": "/home/coru/Projects/ShellConf",
         "type": "path"
       },
