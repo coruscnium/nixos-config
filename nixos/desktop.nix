@@ -22,6 +22,18 @@
     ];
   };
 
+  # greetd opens its PAM session before XDG_SESSION_TYPE exists, so pam_kwallet5
+  # logs "not a graphical session, skipping" and never reaches the code that forks
+  # the wallet daemon -- the journal shows exactly that on every boot, and no
+  # org.freedesktop.secrets owner ever appears under Hyprland. force_run is the
+  # module's own answer for X/TTY-launched Wayland sessions. greetd generates its
+  # stack as `include login`, so the setting goes on login, not greetd.
+  # pam_kwallet5 then hashes the login password, starts ksecretd already unlocked
+  # and exports PAM_KWALLET5_LOGIN; the session autostart hands that daemon the
+  # compositor environment. Only works while the wallet uses the login password,
+  # which is KWallet's default -- a separate wallet password still prompts.
+  security.pam.services.login.kwallet.forceRun = true;
+
   services.desktopManager.plasma6.enable = true;
   services.xserver.enable = true;
 
