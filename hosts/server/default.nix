@@ -13,6 +13,7 @@
     ./hardware.nix
     ./privatebin.nix
     ./cloudflared.nix
+    ./wiki.nix
   ];
 
   networking.hostName = "server";

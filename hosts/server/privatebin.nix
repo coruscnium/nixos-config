@@ -61,10 +61,21 @@
 
   # The PrivateBin module creates this vhost on 0.0.0.0:80 by default; keep it
   # reachable only from localhost until the tunnel is configured.
-  services.nginx.virtualHosts."bin.coruscnium.me".listen = lib.mkForce [
-    {
-      addr = "127.0.0.1";
-      port = 8080;
-    }
-  ];
+  services.nginx.virtualHosts."bin.coruscnium.me" = {
+    listen = lib.mkForce [
+      {
+        addr = "127.0.0.1";
+        port = 8080;
+      }
+    ];
+    locations."= /robots.txt" = {
+      extraConfig = ''
+        default_type text/plain;
+        return 200 "User-agent: *\nDisallow: /\n";
+      '';
+    };
+    extraConfig = ''
+      add_header X-Robots-Tag "noindex, nofollow, noarchive, nosnippet, noimageindex" always;
+    '';
+  };
 }
