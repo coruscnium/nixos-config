@@ -14,6 +14,7 @@
     ./privatebin.nix
     ./cloudflared.nix
     ./wiki.nix
+    ./site.nix
   ];
 
   networking.hostName = "server";
