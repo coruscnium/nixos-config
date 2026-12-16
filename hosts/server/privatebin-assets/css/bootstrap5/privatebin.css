@@ -1,0 +1,134 @@
+/**
+ * PrivateBin
+ *
+ * Cascading style sheets for bootstrap 5 template.
+ *
+ * @link      https://github.com/PrivateBin/PrivateBin
+ * @copyright 2012 Sébastien SAUVAGE (sebsauvage.net)
+ * @license   https://www.opensource.org/licenses/zlib-license.php The zlib/libpng License
+ */
+
+@import url("../common.css");
+
+.hidden {
+	display: none !important;
+}
+
+.opacity-05-1-hover {
+	opacity: 0.5;
+	transition: all 0.15s ease;
+}
+
+.opacity-05-1-hover:hover {
+	opacity: 1;
+}
+
+.dropdown-menu {
+	--bs-dropdown-min-width: 23rem;
+}
+
+pre {
+	margin-bottom: 0;
+}
+
+[data-bs-theme=light] pre, [data-bs-theme=light] .card {
+	background-color: RGBA(var(--bs-light-rgb), var(--bs-bg-opacity, 1));
+}
+
+li.L0, li.L1, li.L2, li.L3, li.L4, li.L5, li.L6, li.L7, li.L8, li.L9 {
+	color: revert !important;
+	list-style-type: decimal !important;
+}
+
+[data-bs-theme=dark] li.L1, [data-bs-theme=dark] li.L3, [data-bs-theme=dark] li.L5,
+[data-bs-theme=dark] li.L7, [data-bs-theme=dark] li.L9 {
+	background-color: var(--bs-gray-dark) !important;
+}
+
+.text-right button {
+	float: right;
+}
+
+html[dir="rtl"] #deletelink, html[dir="rtl"] #qrcodemodalClose {
+	float: left;
+}
+
+#prettyprint {
+	padding-right: 30px;
+}
+
+#prettyMessageCopyBtn {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	left: auto;
+	width: 20px;
+	height: 20px;
+	padding: 0;
+	background: none;
+	border: none;
+	z-index: 1;
+}
+
+html[dir="rtl"] #prettyMessageCopyBtn {
+	left: 8px;
+	right: auto;
+}
+
+#prettyMessageCopyBtn svg {
+	width: 100%;
+	height: 100%;
+	vertical-align: baseline;
+}
+
+#copySuccessIcon {
+	display: none;
+}
+
+#sendbutton svg {
+	transform: translateY(1.5px);
+}
+
+
+/* Custom theme */
+body, main, footer, footer *, p, h1, h2, h3, h4, h5, h6, span, label, small, li, td, th { color: #ffffff !important; }
+body { background-color: #000000 !important; }
+.navbar, nav { background-color: #0a0a0a !important; border-bottom: 1px solid #222 !important; }
+.navbar-brand, .nav-link, .navbar-text { color: #ffffff !important; }
+
+/* Buttons */
+.btn-primary { background: linear-gradient(135deg, #7669ff, #ff74ff) !important; border: none !important; color: #fff !important; }
+.btn-primary:hover { background: linear-gradient(135deg, #6558ee, #ee63ee) !important; }
+.btn-secondary { background-color: #1a1a1a !important; border-color: #444 !important; color: #fff !important; }
+.btn-outline-secondary { border-color: #555 !important; color: #ccc !important; }
+
+/* Inputs */
+.form-control, textarea, select { background-color: #111 !important; color: #fff !important; border-color: #333 !important; }
+.form-control:focus, textarea:focus { border-color: #7669ff !important; box-shadow: 0 0 0 0.2rem rgba(118,105,255,0.25) !important; }
+
+/* Checkboxes and sliders */
+.form-check-input:checked { background-color: #ff74ff !important; border-color: #ff74ff !important; }
+.form-check-input { background-color: #222 !important; border-color: #555 !important; }
+.form-switch .form-check-input:checked { background-color: #7669ff !important; border-color: #7669ff !important; }
+
+/* Cards and alerts */
+.card { background-color: #0d0d0d !important; border-color: #222 !important; color: #fff !important; }
+.alert-success { background-color: #0a0a0a !important; border-color: #7669ff !important; color: #fff !important; }
+.alert-info { background-color: #0a0a0a !important; border-color: #7669ff !important; color: #fff !important; }
+.alert-danger { background-color: #1a0000 !important; border-color: #ff4444 !important; color: #fff !important; }
+
+/* Links */
+a { color: #ff74ff !important; }
+a:hover { color: #7669ff !important; }
+
+/* Dropdown */
+.dropdown-menu { background-color: #111 !important; border-color: #333 !important; }
+.dropdown-item { color: #fff !important; }
+.dropdown-item:hover { background-color: #222 !important; color: #ff74ff !important; }
+
+/* Select */
+select option { background-color: #111 !important; color: #fff !important; }
+
+/* Navbar toggler */
+.navbar-toggler { border-color: #444 !important; }
+.navbar-toggler-icon { filter: invert(1); }

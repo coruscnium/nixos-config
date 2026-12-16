@@ -39,6 +39,10 @@
     # sits with it in modules/services.nix.
     xrizer # OpenVR -> OpenXR, so SteamVR titles (VRChat) run under WiVRn
     script-wayvr-clipboard-sync # the bridge its user unit starts (vr.nix)
+
+    # VNC viewer for the server's wayvnc session, toggled as a special
+    # workspace by Super+S (HyprConf modules/binds.lua).
+    tigervnc
   ];
 
   # Point the OpenVR runtime at xrizer, which translates OpenVR -> OpenXR and

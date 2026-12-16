@@ -212,6 +212,19 @@
 
       nixosConfigurations =
         let
+          # The repo's own packages (floorp-bin, the scripts, ...). The desktop
+          # gets it via `common`; the server takes just this one so its apps can
+          # match the desktop's (floorp-bin has no nixpkgs copy).
+          localOverlay = import ./pkgs {
+            inherit
+              rosemaryPkg
+              butterPkg
+              shellconfPkgs
+              astraAirlockPkg
+              ;
+            hyprExpoSrc = hypr-expo.outPath;
+          };
+
           common = [
             lanzaboote.nixosModules.lanzaboote
             windscribe.nixosModules.default
@@ -229,15 +242,7 @@
               # pkgs.usb-port-power-cycle, which a sudoers rule and a wrapper
               # both pin.
               nixpkgs.overlays = [
-                (import ./pkgs {
-                  inherit
-                    rosemaryPkg
-                    butterPkg
-                    shellconfPkgs
-                    astraAirlockPkg
-                    ;
-                  hyprExpoSrc = hypr-expo.outPath;
-                })
+                localOverlay
                 windscribe.overlays.default
                 chaotic.overlays.default
                 chaoticProtonAlias
@@ -293,6 +298,33 @@
               eacnix.nixosModules.default
             ];
             hm = [ ./hosts/coru/hm.nix ];
+          };
+
+          # The headless server is deliberately NOT built from `common` or
+          # `mkNixos`: those carry the desktop's overlays and HM profile
+          # (plasma-manager, rosemary, coruframe). hosts/server/default.nix
+          # explains why it also skips nixos/ and modules/ entirely.
+          server = nixpkgs.lib.nixosSystem {
+            system = "x86_64-linux";
+            modules = [
+              ./hosts/server
+              home-manager.nixosModules.home-manager
+              {
+                # Only the local packages (floorp-bin); the desktop's other
+                # overlays/inputs stay off this box.
+                nixpkgs.overlays = [ localOverlay ];
+              }
+              {
+                home-manager = {
+                  useGlobalPkgs = true;
+                  useUserPackages = true;
+                  # Hyprland autogenerates hyprland.lua on first start; move it
+                  # aside instead of aborting activation.
+                  backupFileExtension = "hm-backup";
+                  users.coru = import ./hosts/server/hm.nix;
+                };
+              }
+            ];
           };
         };
     };
