@@ -16,8 +16,8 @@
         "bin.coruscnium.me" = "http://127.0.0.1:8082";
         "auth.coruscnium.me" = "http://127.0.0.1:3000";
         "vault.coruscnium.me" = "http://127.0.0.1:8081";
-        "coruscnium.me" = "http://127.0.0.1:4173";
-        "www.coruscnium.me" = "http://127.0.0.1:4173";
+        "coruscnium.me" = "http://127.0.0.1:8083";
+        "www.coruscnium.me" = "http://127.0.0.1:8083";
       };
       default = "http_status:404";
     };

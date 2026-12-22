@@ -10,7 +10,7 @@
 # Deliberately NOT ported: lock-displays, shelly-notifications (ALPM-only),
 # pwctl-chain@ (generated at runtime by PipeWire Controller), voxtype, the
 # Hyprland drop-ins, and octoeverywhere.service (needs root -- see
-# hosts/coru/octoeverywhere.nix).
+# hosts/server/octoeverywhere.nix).
 {
   # The unit below pins olsvr's store path, so it runs on every host regardless.
   # Listing it here keeps the binary on PATH for `olsvr run --now` -- the unit and

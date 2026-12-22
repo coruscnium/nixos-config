@@ -1,7 +1,6 @@
 # The desktop. Everything shared across machines is in ../../nixos/; this
 # directory holds only what is true of this box and no other -- disk UUIDs, the
-# ESP it boots from, its peripherals, the VR stack, its flatpak list, and the
-# printer container.
+# ESP it boots from, its peripherals, the VR stack, and its flatpak list.
 {
   pkgs,
   ...
@@ -15,7 +14,6 @@
     ./peripherals.nix
     ./vr.nix
     ./flatpaks.nix
-    ./octoeverywhere.nix
   ];
 
   networking.hostName = "coru";

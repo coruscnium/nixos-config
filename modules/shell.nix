@@ -8,11 +8,16 @@ let
   # local tree, which is what nixup did before. This never stashes, rebases or
   # merges -- a pull that quietly rewrote in-flight work would be worse than a
   # build that is a day old.
+  #
+  # Optional target host, same as nixupd: `coru` local (default), `server` over
+  # ssh from here, `all` both.
   nixup = pkgs.writeShellApplication {
     name = "nixup";
     runtimeInputs = [
       pkgs.git
       pkgs.nh
+      pkgs.nixos-rebuild
+      pkgs.openssh
     ];
     text = ''
       repo="$HOME/Projects/NixClone/nixos-config"
@@ -59,7 +64,76 @@ let
       # plugin/build edits do.
       nix flake update shellconf
 
-      exec nh os switch "$repo" "$@"
+      target="''${1:-}"
+      case "$target" in
+      "" | coru)
+        exec nh os switch "$repo"
+        ;;
+      server)
+        exec nixos-rebuild switch --flake "$repo#server" \
+          --target-host coru@192.168.1.96 --elevate=sudo
+        ;;
+      all)
+        nixos-rebuild switch --flake "$repo#server" \
+          --target-host coru@192.168.1.96 --elevate=sudo
+        exec nh os switch "$repo"
+        ;;
+      *)
+        echo "usage: nixup [coru|server|all]" >&2
+        exit 2
+        ;;
+      esac
+    '';
+  };
+
+  # Every source set, in the order they have to run: tag-pinned flake inputs
+  # (butter -- a tag never moves, so `nix flake update` cannot bump it),
+  # then flake.lock inputs, then the nvfetcher AppImages (cherry-studio,
+  # elegooslicer, astra) that neither of the other two can see.
+  # The last link is not an update at all: it reminds you that the patched
+  # Plasma shell package in ~/.local/share is still there and still needs to
+  # come out once plasma-desktop moves past the release it was cut against.
+  # The optional target host rebuilds it afterwards: `coru` locally, `server`
+  # over ssh from here (the server has no checkout of this repo -- the desktop
+  # builds and pushes the closure), `all` both.
+  nixupd = pkgs.writeShellApplication {
+    name = "nixupd";
+    runtimeInputs = [
+      pkgs.curl
+      pkgs.git
+      pkgs.nh
+      pkgs.nixos-rebuild
+      pkgs.openssh
+    ];
+    text = ''
+      repo="$HOME/Projects/NixClone/nixos-config"
+      cd "$repo"
+
+      ./scripts/bump-release-tags
+      nix flake update
+      nix run nixpkgs#nvfetcher
+      ./scripts/check-plasma-sidebar-override
+
+      target="''${1:-}"
+      case "$target" in
+      "") ;;
+      coru)
+        nh os switch "$repo"
+        ;;
+      server)
+        nixos-rebuild switch --flake "$repo#server" \
+          --target-host coru@192.168.1.96 --elevate=sudo
+        ;;
+      all)
+        nixos-rebuild switch --flake "$repo#server" \
+          --target-host coru@192.168.1.96 --elevate=sudo
+        nh os switch "$repo"
+        ;;
+      *)
+        echo "usage: nixupd [coru|server|all]" >&2
+        exit 2
+        ;;
+      esac
     '';
   };
 in
@@ -178,16 +252,8 @@ in
       # See the writeShellApplication at the top of this file.
       nixbuild = "nh os build ~/Projects/NixClone/nixos-config";
       nixboot = "nh os boot ~/Projects/NixClone/nixos-config";
-      # Every source set, in the order they have to run: tag-pinned flake inputs
-      # (butter -- a tag never moves, so `nix flake update` cannot bump it),
-      # then flake.lock inputs, then the nvfetcher AppImages (cherry-studio,
-      # elegooslicer, astra) that neither of the other two can see. The
-      # subshell keeps your cwd put -- nvfetcher writes _sources/ relative to
-      # cwd, so it has to run inside the repo.
-      # The last link is not an update at all: it reminds you that the patched
-      # Plasma shell package in ~/.local/share is still there and still needs to
-      # come out once plasma-desktop moves past the release it was cut against.
-      nixupd = "(cd ~/Projects/NixClone/nixos-config && ./scripts/bump-release-tags && nix flake update && nix run nixpkgs#nvfetcher && ./scripts/check-plasma-sidebar-override)";
+      # nixupd is a script, not an alias -- it takes an optional target host.
+      # See the writeShellApplication at the top of this file.
       # nh raises its own elevation (doas/sudo/run0/pkexec), so no `sudo` here.
       # Keeps 3 generations per profile (nh defaults to 1) for rollback headroom.
       nixgc = "nh clean all -k 3";
@@ -195,7 +261,10 @@ in
     };
   };
 
-  home.packages = [ nixup ];
+  home.packages = [
+    nixup
+    nixupd
+  ];
 
   # Konsole's stock table never lets shift+arrow reach the shell, so the bindkeys
   # above are dead keys until this layout is picked in the profile's Keyboard

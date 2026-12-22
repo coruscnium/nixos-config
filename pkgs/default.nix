@@ -7,6 +7,7 @@
   butterPkg,
   shellconfPkgs,
   astraAirlockPkg,
+  wallpaperEnginePkg,
   hyprExpoSrc,
 }:
 final: prev:
@@ -26,10 +27,48 @@ let
     # does not have.
     postPatch = "";
   });
+
+  # nixpkgs pins 2.0.0, but the Lossless Scaling `lsfg-vk` branch switched its
+  # DLL to the LSFG 4.0 shader layout. 2.0.0 loads the new shaders without error
+  # and then renders garbled generated frames; 2.1.0 patches the bindings and
+  # adds LSFG 4.0 + HDR. Both packages share the same upstream source tree.
+  lsfgVkSrc = prev.fetchgit {
+    url = "https://git.lsfg-vk.dev/lsfg-vk.git";
+    tag = "2.1.0";
+    hash = "sha256-ESEhMBocJssqVzHKRC5w+AnSwo3b4SBgnp1VVxwCoqk=";
+  };
+
+  # nixpkgs pins the patch to the pre-amend GitHub .diff hash (w4fD...), but
+  # the commit's diff changed before the 2026-12-15 nixpkgs bump picked up the
+  # new hash (Sk1e...). Override the scope rather than bumping nixpkgs so
+  # every kdePackages consumer keeps the same store paths.
+  kdePackagesFixed = prev.kdePackages.overrideScope (
+    selfKde: prevKde: {
+      qtutilities = prevKde.qtutilities.overrideAttrs (_: {
+        patches = [
+          (prev.fetchpatch {
+            name = "fix-quick-controls-style-module-name.patch";
+            url = "https://github.com/Martchus/qtutilities/commit/4ab34adf6d8ab95cce2c49bf4ee3478eb9981fae.diff";
+            hash = "sha256-Sk1ecwlQ69jtEO1rU3oUD9qK2YQ/rPCKzpUg7iROrsk=";
+          })
+        ];
+      });
+      qtforkawesome = prevKde.qtforkawesome.override { qtutilities = selfKde.qtutilities; };
+    }
+  );
 in
 (import ./scripts.nix final prev)
-// (import ./wallpaper-engine.nix final prev)
 // {
+  kdePackages = kdePackagesFixed;
+  # all-packages hands syncthingtray the un-overridden kdePackages binding, so
+  # it has to be rebuilt against the fixed scope explicitly.
+  syncthingtray = prev.syncthingtray.override { kdePackages = kdePackagesFixed; };
+
+  # Replace nixpkgs' partial Almamu engine with the WallpaperEngineLover fork
+  # (https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde).
+  # Shadowing the same attribute keeps every consumer on one build.
+  linux-wallpaperengine = wallpaperEnginePkg;
+
   cherry-studio = prev.callPackage ./cherry-studio.nix { pkgs = prev; };
   elegooslicer = prev.callPackage ./elegooslicer.nix { };
   astra = prev.callPackage ./astra.nix { };
@@ -100,6 +139,17 @@ in
   # glfw consumer on 3.4. Both consumers pick this up: programs.mangohud and
   # programs.steam.extraPackages.
   mangohud = prev.mangohud.override { glfw = glfw33; };
+
+  # ------------------------------------------------------------------- lsfg-vk
+  lsfg-vk = prev.lsfg-vk.overrideAttrs (_: {
+    version = "2.1.0";
+    src = lsfgVkSrc;
+  });
+
+  lsfg-vk-ui = prev.lsfg-vk-ui.overrideAttrs (_: {
+    version = "2.1.0";
+    src = lsfgVkSrc;
+  });
 
   # --------------------------------------------------------------- easyeffects
   # Startup SEGV while Qt 6.12 incubates the restored plugin page; see the

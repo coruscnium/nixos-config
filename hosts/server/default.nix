@@ -15,6 +15,8 @@
     ./cloudflared.nix
     ./wiki.nix
     ./site.nix
+    ./updates.nix
+    ./octoeverywhere.nix
   ];
 
   networking.hostName = "server";

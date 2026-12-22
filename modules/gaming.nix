@@ -39,6 +39,14 @@
     mangojuice
     vkbasalt
     lsfg-vk
+    # Upstream's UI imports QtQuick.Controls, which under the KDE platform theme
+    # resolves to org.kde.breeze and pulls in org.kde.kirigami. nixpkgs only
+    # passes qtdeclarative to wrapQtAppsHook, and the system QML path's
+    # org/kde/kirigami lacks a qmldir, so the UI fails to load. Adding kirigami
+    # as a build input puts its qml dir on the wrapper's import path.
+    (lsfg-vk-ui.overrideAttrs (prev: {
+      buildInputs = (prev.buildInputs or [ ]) ++ [ kdePackages.kirigami ];
+    }))
   ];
 
   # NixOS registers our custom Proton with Steam via STEAM_EXTRA_COMPAT_TOOLS_PATHS,

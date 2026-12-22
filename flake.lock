@@ -63,17 +63,18 @@
         "crane": "crane",
         "flake-parts": "flake-parts",
         "import-tree": "import-tree",
+        "kmscon-upstream": "kmscon-upstream",
         "nixpkgs": [
           "nixpkgs"
         ],
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796583441,
-        "narHash": "sha256-6cezNaNv+jHJj/Q0uNv/As1L85IhLQhxT/D2KPud8Hw=",
+        "lastModified": 1797426583,
+        "narHash": "sha256-JKDqKtyzf3o9dSrBEPJ89GvzD9Ie4s2DB9eQtT6D1cc=",
         "ref": "refs/heads/main",
-        "rev": "c3011df9d1df0a1fb9c4bb75a8c009e9d09f533b",
-        "revCount": 203,
+        "rev": "30ba5be2463375023d332dd284a37e05d5b2b113",
+        "revCount": 244,
         "type": "git",
         "url": "https://codeberg.org/wvhulle/bootvine"
       },
@@ -114,11 +115,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796760580,
-        "narHash": "sha256-E7/yQ80RQ7OQqxmmFOns/G9Qryre0Ib2IKfApyowv9k=",
+        "lastModified": 1797442796,
+        "narHash": "sha256-OQBH/nreLAL/YwO3zz3xxF2KZMHXGa2u7hvqoZcbPak=",
         "owner": "chaotic-cx",
         "repo": "nyx",
-        "rev": "df37cc9bfcbaa501730f53b46f1903168a8ad248",
+        "rev": "4ed9408a13e986b14298fde73cbbb349a609e740",
         "type": "github"
       },
       "original": {
@@ -135,11 +136,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797154070,
-        "narHash": "sha256-nX7stKVcmteAdUawHfZP+Ybj9KVTaG5SvOIyFIuHVyc=",
+        "lastModified": 1797235851,
+        "narHash": "sha256-HtoHoB+8MIbSr8ebl0uNnhJJ4Tr/D+C9tMD6AYZ7cgI=",
         "owner": "coruscnium",
         "repo": "CoruFrame",
-        "rev": "ef45327524dc45641beac330a097c6c2670f00aa",
+        "rev": "d6368592e00139d3bd95b825d722618638e8f358",
         "type": "github"
       },
       "original": {
@@ -307,11 +308,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796710576,
-        "narHash": "sha256-CtXp+8J+20o1ujJIWB8DDrRlKYeEKhdS8BHajrOI93E=",
+        "lastModified": 1797414674,
+        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "8eb1f6c4d3ab977a0d154dd4f057cdebefaacc1e",
+        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
         "type": "github"
       },
       "original": {
@@ -327,11 +328,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796790674,
-        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+        "lastModified": 1797414674,
+        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
         "type": "github"
       },
       "original": {
@@ -726,6 +727,22 @@
         "type": "github"
       }
     },
+    "kmscon-upstream": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797022337,
+        "narHash": "sha256-y5XXc77IWSUbZVwwfreYki71xsVl6WduIGmaq9j2RvU=",
+        "owner": "kmscon",
+        "repo": "kmscon",
+        "rev": "8f6af4273d01b77ca3b5b955118cd75bf2ea36ce",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kmscon",
+        "repo": "kmscon",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane_3",
@@ -747,6 +764,29 @@
         "owner": "nix-community",
         "repo": "lanzaboote",
         "type": "github"
+      }
+    },
+    "linux-wallpaperengine": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797045296,
+        "narHash": "sha256-zQA5j7jMOREp1PVOBKWBQ7LCawhEUBW1GsPfe+nYk0k=",
+        "ref": "refs/heads/main",
+        "rev": "00be0d0cb467201d4341b611e569270ef06591f2",
+        "revCount": 763,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde"
+      },
+      "original": {
+        "rev": "00be0d0cb467201d4341b611e569270ef06591f2",
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde"
       }
     },
     "m3shapes": {
@@ -799,11 +839,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
+        "lastModified": 1797333387,
+        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "github"
       },
       "original": {
@@ -823,11 +863,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1785762349,
-        "narHash": "sha256-jZhZkzAwc7f3exzcTDJWP2WCAchCv0iNC3UF/QsahdQ=",
+        "lastModified": 1797184887,
+        "narHash": "sha256-Z0iM55+w5aV4in4HWxaW59f2GmDpcpD6imwwUJmgbzg=",
         "owner": "nix-community",
         "repo": "plasma-manager",
-        "rev": "a19a2a029fa180911bd89c554dca1616e10f4c1d",
+        "rev": "d6a5bbf2124e734318b295fc6ed482611bf210dc",
         "type": "github"
       },
       "original": {
@@ -892,6 +932,7 @@
         "home-manager": "home-manager_2",
         "hypr-expo": "hypr-expo",
         "lanzaboote": "lanzaboote",
+        "linux-wallpaperengine": "linux-wallpaperengine",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs_2",
         "plasma-manager": "plasma-manager",
@@ -909,11 +950,11 @@
         "rust-overlay": "rust-overlay_4"
       },
       "locked": {
-        "lastModified": 1796795516,
-        "narHash": "sha256-VKzdbQp/ColsprAK61e+/t+u0eYGJZylYwm97lBtRWk=",
+        "lastModified": 1797371428,
+        "narHash": "sha256-URcvgRRIqlX4zKAExmhpXG6DlxBNmLnea/zdkNt6+8Y=",
         "owner": "microlift",
         "repo": "rosemary",
-        "rev": "569eefa3c988a5e707f6851f8844602d2e4af35d",
+        "rev": "53304e6772e63f28b171d5f0d2b52afa9ef762c3",
         "type": "github"
       },
       "original": {
@@ -1013,8 +1054,8 @@
         ]
       },
       "locked": {
-        "lastModified": 1797221493,
-        "narHash": "sha256-e6A7FIoi+vfOGPNxSaVNk+tlPsyJtkoi6oXcXJfCa3g=",
+        "lastModified": 1797929350,
+        "narHash": "sha256-fS9e7Ay6vtVE4DZW6l9coGnIfKVOGHxlPFikbX9fFXw=",
         "path": "/home/coru/Projects/ShellConf",
         "type": "path"
       },
@@ -1045,11 +1086,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1791274682,
-        "narHash": "sha256-uxVaHr0Pltt84WDbXzoasX+JUJ4m/66xOyV/3MDR3zE=",
+        "lastModified": 1797380413,
+        "narHash": "sha256-W/ivGL7zM88ZkfV/QbtYRdsKPgZ9yBuZgMkmcD+0EwY=",
         "owner": "ParkerrDev",
         "repo": "nixpkgs-windscribe",
-        "rev": "706cebc8f36fd8273dccd7996d24171b8038431f",
+        "rev": "403e65248b4b50685f4a72a6fce9f6b009fa6cb2",
         "type": "github"
       },
       "original": {

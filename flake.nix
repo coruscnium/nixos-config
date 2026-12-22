@@ -120,6 +120,18 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Wallpaper Engine renderer: WallpaperEngineLover's fork of Almamu's
+    # linux-wallpaperengine, with near-parity scene rendering (3D scenes,
+    # shadows, V8 scripts, HDR, transitions). nixpkgs only carries Almamu's
+    # partial version. `generic` builds without the KDE Plasma integration.
+    linux-wallpaperengine = {
+      # pinned to the v0.9.13 tag commit; git+https so submodules are fetched
+      # (the scene assets live in a submodule, and the github: fetcher rejects
+      # the upstream flake's self.submodules attribute).
+      url = "git+https://github.com/WallpaperEngineLover/linux-wallpaperengine-kde?rev=00be0d0cb467201d4341b611e569270ef06591f2&submodules=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Airlock -- the greetd greeter Coru picked 2026-12-09. nixpkgs carries
     # 1.3.0, which cannot run under Hyprland. Tracks main rather than the
     # v2.1.0 tag: the tag's derivation looks for QtQml.prl under qtbase's lib,
@@ -149,6 +161,7 @@
       shellconf,
       hypr-expo,
       airlock,
+      linux-wallpaperengine,
       ...
     }:
     let
@@ -167,6 +180,10 @@
 
       # Airlock's flake exposes the greeter as `default` and `astra-airlock`.
       astraAirlockPkg = airlock.packages.${system}.default;
+
+      # The generic (no KDE integration) build; Hyprland is the session that
+      # uses it.
+      wallpaperEnginePkg = linux-wallpaperengine.packages.${system}.generic;
 
       # Nyx's proton-cachyos-bin_x86_64_v3 forwards through the deprecated
       # `proton-cachyos` alias, which warns on every evaluation. Shadow the
@@ -187,6 +204,7 @@
               butterPkg
               shellconfPkgs
               astraAirlockPkg
+              wallpaperEnginePkg
               ;
             hyprExpoSrc = hypr-expo.outPath;
           })
@@ -221,6 +239,7 @@
               butterPkg
               shellconfPkgs
               astraAirlockPkg
+              wallpaperEnginePkg
               ;
             hyprExpoSrc = hypr-expo.outPath;
           };

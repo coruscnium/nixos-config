@@ -59,4 +59,8 @@
     config = [ "${config.xdg.dataHome}/Steam/config" ];
     log = [ "${config.xdg.dataHome}/Steam/logs" ];
   };
+
+  # `laptop site` pulls the latest git commit for a hosted app on the server
+  # and restarts its service. Run without an argument for the target list.
+  programs.zsh.shellAliases.laptop = "ssh -o BatchMode=yes -o ConnectTimeout=5 coru@192.168.1.96 laptop-update";
 }

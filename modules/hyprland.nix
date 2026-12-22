@@ -46,6 +46,11 @@
     fuzzel
     satty
     matugen
+    # Wallpaper Engine scene/web/video wallpapers on wlr-layer-shell (Hyprland),
+    # reading the assets Steam already installed at
+    # ~/.local/share/Steam/steamapps/common/wallpaper_engine. Replaces the KDE
+    # plasma plugin, which only loads inside plasmashell.
+    linux-wallpaperengine
 
     # Steam Input drives the pointer through XTEST, and the portal route Steam
     # uses instead (RemoteDesktop) exists only on GNOME/KDE -- under Hyprland

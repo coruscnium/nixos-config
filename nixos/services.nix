@@ -34,7 +34,8 @@
   networking.networkmanager.dns = "none";
   networking.nameservers = [ "127.0.0.1" ];
 
-  virtualisation.docker.enable = true;
+  # No docker here: its only consumer, the OctoEverywhere container, moved to
+  # the server 2026-12-17 (hosts/server/octoeverywhere.nix).
 
   # Flatpak is machine policy; the per-host app list lives in flatpaks.nix. It
   # has to be here, not there: a host can declare no apps and still need the
@@ -86,6 +87,13 @@
     after = [ "polkit.service" ];
   };
   services.psd.enable = true;
+
+  # psd unsyncs with `fusermount3`, and the module's PATH points at fuse3's
+  # plain store binary, which cannot unmount (EPERM). On a switch that restarts
+  # psd while a browser is open, the unsync fails -> dead FUSE mounts, missing
+  # profile symlinks, psd.service fails, and switch-to-configuration exits 4.
+  # The setuid wrapper lives in /run/wrappers/bin; put it first on PATH.
+  systemd.user.services.psd.path = lib.mkBefore [ "/run/wrappers" ];
 
   # Deliberately no gnome-keyring: KWallet (ksecretd) is the Secret Service on
   # Plasma. Running both made the D-Bus provider a boot race, and Electron

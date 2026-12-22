@@ -17,11 +17,11 @@
   };
   cherry-studio = {
     pname = "cherry-studio";
-    version = "2.2.7";
+    version = "2.2.8";
     src = fetchurl {
-      url = "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.7/Cherry-Studio-2.2.7-linux-x64.AppImage";
-      name = "Cherry-Studio-2.2.7-linux-x64.AppImage";
-      sha256 = "sha256-Tjlb7zYdXzzsfcwj28EZJ9ZigHChBfmzVRpcfRCZS8k=";
+      url = "https://github.com/CherryHQ/cherry-studio/releases/download/v2.2.8/Cherry-Studio-2.2.8-linux-x64.AppImage";
+      name = "Cherry-Studio-2.2.8-linux-x64.AppImage";
+      sha256 = "sha256-13Y6Ec9UW+gkbHR6WZBBayM73gVnkALC4whiGtzUNWo=";
     };
   };
   elegooslicer = {
